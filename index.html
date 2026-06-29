@@ -1,0 +1,2882 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stackly — Home</title>
+<meta name="description" content="Stackly connects rescued animals with verified loving homes and funds sustainable, transparent shelters.">
+<link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<style>
+/* ── HERO FULL-SCREEN VIDEO LAYOUT ──────────────────────── */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding-top: 140px;
+  padding-bottom: 80px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(1.15) brightness(0.72);
+}
+.hero-video-wrap .video-fallback {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 60%, #1a3a25 0%, #07070A 65%);
+}
+.overlay-gradient {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(to top, rgba(7,7,10,0.98) 0%, rgba(7,7,10,0.55) 40%, transparent 75%),
+    linear-gradient(to right, rgba(7,7,10,0.75) 0%, rgba(7,7,10,0.20) 55%, transparent 80%);
+}
+.overlay-vignette {
+  position: absolute; inset: 0; z-index: 1;
+  box-shadow: inset 0 0 120px rgba(7,7,10,0.7);
+  pointer-events: none;
+}
+.overlay-tint {
+  position: absolute; inset: 0; z-index: 1;
+  background: rgba(6,90,72,0.10);
+  mix-blend-mode: color;
+  pointer-events: none;
+}
+.overlay-grain {
+  position: absolute; inset: 0; z-index: 1;
+  opacity: 0.025; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+.particles { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.particle {
+  position: absolute; border-radius: 50%;
+  background: var(--accent-light); opacity: 0;
+  animation: particleDrift var(--dur, 8s) var(--delay, 0s) ease-in-out infinite;
+}
+@keyframes particleDrift {
+  0%   { opacity: 0;   transform: translateY(0) scale(0.5); }
+  20%  { opacity: 0.7; }
+  80%  { opacity: 0.4; }
+  100% { opacity: 0;   transform: translateY(-120px) translateX(var(--drift, 20px)) scale(1.2); }
+}
+.hero-content {
+  position: relative; z-index: 10;
+  width: 100%; max-width: 1280px;
+  margin: 0 auto; padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.hero-inner { max-width: 600px; }
+.hero-visual-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+  animation: fadeSlideLeft 1s 0.5s var(--ease) both;
+}
+.hero-card-float {
+  background: rgba(7,7,10,0.65);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+  box-shadow: 0 16px 48px -12px rgba(0,0,0,0.5);
+  transition: transform 0.4s var(--ease);
+}
+.hero-card-float:hover { transform: translateY(-4px) scale(1.02); }
+.hero-card-float .hc-icon {
+  width: 46px; height: 46px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  display: grid; place-items: center;
+  font-size: 20px; color: white; flex-shrink: 0;
+  box-shadow: 0 0 18px var(--glow);
+}
+.hero-card-float .hc-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.hero-card-float .hc-value { font-size: 22px; font-weight: 800; color: var(--white); font-family: var(--ff-mono); line-height: 1.1; }
+.hero-card-float .hc-tag {
+  font-size: 11px; font-weight: 700; padding: 3px 8px;
+  border-radius: 20px; background: rgba(10,150,120,0.2);
+  color: var(--accent-light); letter-spacing: 0.05em;
+}
+.card-anim-1 { animation: floatCard1 5s ease-in-out infinite; }
+.card-anim-2 { animation: floatCard2 6s ease-in-out infinite; }
+.card-anim-3 { animation: floatCard3 7s ease-in-out infinite; }
+@keyframes floatCard1 {
+  0%,100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(0.5deg); }
+}
+@keyframes floatCard2 {
+  0%,100% { transform: translateY(0px) rotate(0.5deg); }
+  50% { transform: translateY(-14px) rotate(-1deg); }
+}
+@keyframes floatCard3 {
+  0%,100% { transform: translateY(0px) rotate(-0.5deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+@keyframes fadeSlideLeft {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.eyebrow-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px 6px 10px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-pill);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  font-size: 12.5px; font-weight: 600;
+  color: var(--accent-light); letter-spacing: 0.06em;
+  text-transform: uppercase; margin-bottom: 28px;
+  animation: fadeSlideUp 0.8s var(--ease) both;
+}
+.eyebrow-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+.hero-h1 {
+  font-size: clamp(42px, 6vw, 80px); font-weight: 900;
+  color: var(--white); line-height: 1.15; letter-spacing: -0.03em;
+  margin: 0 0 24px;
+  animation: fadeSlideUp 0.9s 0.1s var(--ease) both;
+}
+.hero-h1 .accent-word {
+  background: linear-gradient(100deg, var(--accent-light) 0%, var(--accent) 60%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; display: inline;
+}
+.hero-sub {
+  font-size: clamp(16px, 1.8vw, 19px); color: var(--muted);
+  max-width: 520px; margin-bottom: 40px; line-height: 1.7;
+  animation: fadeSlideUp 1s 0.2s var(--ease) both;
+}
+.hero-actions {
+  display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 52px;
+  animation: fadeSlideUp 1s 0.3s var(--ease) both;
+}
+.btn-glow-lg {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 32px;
+  background: linear-gradient(135deg, var(--accent-light), var(--accent), var(--primary));
+  background-size: 200% 200%; background-position: 0% 50%;
+  color: var(--white); font-weight: 700; font-size: 15.5px;
+  border: none; border-radius: var(--r-pill);
+  box-shadow: 0 8px 36px -8px var(--glow);
+  transition: background-position .5s, transform .3s var(--ease), box-shadow .3s;
+  animation: glowPulse 3.4s ease-in-out infinite; cursor: pointer;
+}
+.btn-glow-lg:hover {
+  background-position: 100% 50%; transform: translateY(-3px);
+  box-shadow: 0 16px 48px -8px var(--glow); color: white;
+}
+.btn-glass-lg {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 15px 30px; background: var(--glass-bg);
+  border: 1px solid var(--glass-border); color: var(--white);
+  font-weight: 600; font-size: 15.5px; border-radius: var(--r-pill);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  transition: background .3s, transform .3s var(--ease); cursor: pointer;
+}
+.btn-glass-lg:hover { background: var(--glass-bg-strong); transform: translateY(-3px); color: white; }
+.trust-strip {
+  display: flex; align-items: center; gap: 16px;
+  animation: fadeSlideUp 1s 0.4s var(--ease) both;
+}
+.avatar-stack { display: flex; }
+.avatar-stack span {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 2px solid var(--bg); margin-left: -10px;
+  display: grid; place-items: center;
+  font-size: 13px; font-weight: 700; color: var(--white);
+}
+.avatar-stack span:first-child { margin-left: 0; }
+.trust-text { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.trust-text strong { color: var(--white); display: block; font-size: 14px; font-weight: 700; }
+.scroll-hint {
+  position: absolute; bottom: 36px; left: 50%;
+  transform: translateX(-50%); z-index: 10;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  animation: fadeSlideUp 1.2s 1s var(--ease) both;
+}
+.scroll-hint span {
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(255,255,255,.35); font-weight: 600;
+}
+.scroll-mouse {
+  width: 24px; height: 38px;
+  border: 2px solid rgba(255,255,255,.2);
+  border-radius: 12px; display: flex; justify-content: center; padding-top: 6px;
+}
+.scroll-wheel {
+  width: 4px; height: 7px; background: var(--accent-light); border-radius: 2px;
+  animation: scrollWheel 1.8s ease-in-out infinite;
+}
+.video-caption {
+  position: absolute; bottom: 120px; right: 40px; z-index: 10;
+  display: flex; flex-direction: column; gap: 12px;
+  animation: fadeSlideUp 1.1s 0.6s var(--ease) both;
+}
+.stat-pill {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 18px 10px 12px;
+  background: rgba(7,7,10,0.6);
+  border: 1px solid var(--glass-border); border-radius: var(--r-pill);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  white-space: nowrap;
+}
+.stat-pill-icon {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  display: grid; place-items: center; font-size: 14px; color: white; flex-shrink: 0;
+}
+.stat-pill-text strong { display: block; font-size: 15px; font-weight: 800; color: var(--white); line-height: 1; }
+.stat-pill-text span { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+
+.ring-anim {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(10,150,120,.18);
+  animation: ringExpand 6s ease-out infinite;
+}
+@keyframes ringExpand {
+  0%   { opacity: 0.8; transform: scale(0.4); }
+  100% { opacity: 0;   transform: scale(2.2); }
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes glowPulse {
+  0%,100% { box-shadow: 0 8px 30px -8px var(--glow); }
+  50%     { box-shadow: 0 16px 44px -6px var(--glow); }
+}
+@keyframes dotPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes scrollWheel {
+  0%   { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(12px); opacity: 0; }
+}
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; gap: 0; }
+  .hero-visual-side { display: none; }
+  .hero-inner { max-width: 100%; }
+}
+@media (max-width: 768px) {
+  .video-caption { right: 16px; bottom: 100px; }
+  .stat-pill { padding: 8px 14px 8px 10px; }
+  .hero-h1 { font-size: clamp(36px, 9vw, 56px); }
+  .btn-glow-lg, .btn-glass-lg { font-size: 14px; padding: 14px 22px; }
+}
+@media (max-width: 480px) {
+  .video-caption { display: none; }
+  .hero-actions { flex-direction: column; }
+  .btn-glow-lg, .btn-glass-lg { width: 100%; justify-content: center; }
+}
+
+/* ── ECO-MATCH QUIZ ────────────────────────────────────── */
+.quiz-opt {
+  display: flex; align-items: center; gap: 14px;
+  width: 100%; padding: 16px 20px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  color: var(--white); border-radius: 12px; font-weight: 600;
+  text-align: left; cursor: pointer; transition: all 0.25s var(--ease);
+}
+.quiz-opt:hover {
+  background: var(--glass-bg-strong); border-color: var(--accent-light);
+  transform: translateY(-2px); box-shadow: 0 6px 20px rgba(10,150,120,0.15);
+}
+.quiz-opt i {
+  font-size: 18px; color: var(--accent-light);
+}
+
+/* ── GREEN TECH SHOWCASE ────────────────────────────────── */
+.green-card {
+  position: relative; overflow: hidden; height: 100%;
+}
+.green-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(10,150,120,0.05), transparent);
+  opacity: 0; transition: opacity 0.4s;
+}
+.green-card:hover::before {
+  opacity: 1;
+}
+
+/* ── NETWORK MAP ────────────────────────────────────────── */
+.map-visual {
+  border: 1px solid var(--glass-border); border-radius: 20px;
+  background: radial-gradient(circle at 50% 50%, rgba(6,90,72,0.2) 0%, transparent 80%);
+}
+.map-hub-btn {
+  padding: 10px 18px; border-radius: var(--r-pill);
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  color: var(--gray); font-size: 13.5px; font-weight: 600;
+  cursor: pointer; transition: all 0.25s;
+}
+.map-hub-btn:hover {
+  border-color: var(--accent-light); color: var(--white);
+}
+.map-hub-btn.active {
+  background: var(--accent); border-color: var(--accent); color: var(--bg);
+  box-shadow: 0 0 12px var(--glow);
+}
+
+/* ── LIFECYCLE PIPELINE ─────────────────────────────────── */
+.step-node {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(7,7,10,0.85); border: 2px solid var(--glass-border);
+  color: var(--muted); font-weight: 700; font-size: 16px;
+  display: grid; place-items: center; cursor: pointer;
+  transition: all 0.3s var(--ease); position: relative;
+}
+.step-node.active, .step-node:hover {
+  border-color: var(--accent-light); color: var(--white);
+  background: var(--primary); box-shadow: 0 0 16px var(--glow);
+}
+.step-node.active {
+  transform: scale(1.2);
+}
+.lifecycle-card {
+  transition: opacity 0.35s ease;
+}
+
+/* ── SKILL ROLE MATCHER ─────────────────────────────────── */
+.skill-badge {
+  padding: 11px 22px; border-radius: var(--r-pill);
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  color: var(--gray); font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all 0.25s var(--ease);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.skill-badge:hover {
+  background: var(--glass-bg-strong); border-color: var(--accent-light);
+  transform: translateY(-2px);
+}
+.skill-badge.active {
+  background: var(--accent); border-color: var(--accent); color: var(--bg);
+  box-shadow: 0 0 14px var(--glow);
+}
+
+/* ── AOS FALLBACK ───────────────────────────────────────── */
+html:not(.aos-init) [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* ── PARTNER LOGO MARQUEE ───────────────────────────────── */
+.marquee-wrap {
+  overflow: hidden; width: 100%; display: flex; position: relative;
+  padding: 36px 0; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);
+  background: rgba(7,7,10,0.4); backdrop-filter: blur(8px);
+}
+.marquee-track {
+  display: flex; gap: 80px; width: max-content;
+  animation: marqueeSlide 40s linear infinite;
+}
+@keyframes marqueeSlide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-item {
+  font-size: 19px; font-weight: 700; color: var(--muted);
+  display: flex; align-items: center; gap: 12px; white-space: nowrap;
+  opacity: 0.45; transition: all 0.3s;
+}
+.marquee-item:hover { opacity: 0.95; color: var(--accent-light); }
+
+/* ── BLUEPRINT SANCTUARY TOUR ────────────────────────────── */
+.blueprint-container {
+  position: relative; border-radius: 20px; overflow: hidden;
+  border: 1px solid var(--glass-border); background: radial-gradient(circle at 50% 50%, rgba(6,90,72,0.2) 0%, rgba(7,7,10,0.85) 90%);
+  width: 100%; aspect-ratio: 16/10;
+}
+.blueprint-hotspot {
+  position: absolute; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); border: 2.5px solid var(--white);
+  cursor: pointer; z-index: 10; transition: transform 0.25s var(--ease);
+}
+.blueprint-hotspot::before {
+  content: ''; position: absolute; inset: -14px; border-radius: 50%;
+  border: 2px solid var(--accent-light); animation: hotspotPulse 2s infinite;
+}
+.blueprint-hotspot.active {
+  background: var(--white); border-color: var(--accent-light);
+  box-shadow: 0 0 20px var(--accent-light); transform: scale(1.3);
+}
+@keyframes hotspotPulse {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.tour-card {
+  transition: all 0.3s var(--ease);
+}
+
+/* ── ECO CARE TIPS FLIP CARDS ───────────────────────── */
+.tips-tab {
+  padding: 10px 22px; border-radius: var(--r-pill);
+  background: transparent; border: 1px solid var(--glass-border);
+  color: var(--muted); font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: all 0.25s var(--ease);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.tips-tab:hover { border-color: var(--accent-light); color: var(--accent-light); }
+.tips-tab.active {
+  background: var(--accent); border-color: var(--accent);
+  color: var(--bg); box-shadow: 0 0 18px var(--glow);
+}
+.flip-card {
+  perspective: 900px; cursor: pointer; min-height: 240px;
+}
+.flip-card-inner {
+  position: relative; width: 100%; height: 240px;
+  transition: transform 0.65s cubic-bezier(0.4,0,0.2,1);
+  transform-style: preserve-3d;
+}
+.flip-card:hover .flip-card-inner, .flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-front, .flip-back {
+  position: absolute; inset: 0; border-radius: 18px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 28px; text-align: center;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg); backdrop-filter: blur(12px);
+}
+.flip-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, rgba(6,90,72,0.35) 0%, rgba(7,7,10,0.9) 100%);
+  border-color: var(--accent);
+}
+.flip-icon {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(10,150,120,0.15);
+  display: grid; place-items: center;
+  font-size: 22px; color: var(--accent-light);
+  margin-bottom: 14px;
+}
+
+/* ── SUCCESS STORIES CAROUSEL ───────────────────────── */
+.story-track {
+  display: flex; gap: 24px; overflow-x: auto;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding-bottom: 8px;
+}
+.story-track::-webkit-scrollbar { display: none; }
+.story-card {
+  flex: 0 0 320px; scroll-snap-align: start;
+  border-radius: 20px; padding: 32px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg); backdrop-filter: blur(12px);
+  position: relative; overflow: hidden;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s;
+}
+.story-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(6,90,72,0.25);
+}
+.story-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(6,90,72,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.story-shimmer {
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-light), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+.story-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  display: grid; place-items: center;
+  font-size: 20px; color: var(--white);
+  margin-bottom: 16px; flex-shrink: 0;
+}
+.story-scroll-btns button {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  color: var(--white); font-size: 14px; cursor: pointer;
+  transition: all 0.2s var(--ease); display: grid; place-items: center;
+}
+.story-scroll-btns button:hover {
+  background: var(--accent); border-color: var(--accent);
+  box-shadow: 0 0 14px var(--glow);
+}
+
+/* ── EMERGENCY HOTLINE SECTION ──────────────────────── */
+@keyframes pulseRing {
+  0%   { transform: scale(0.85); box-shadow: 0 0 0 0 rgba(220, 80, 80, 0.6); }
+  70%  { transform: scale(1);    box-shadow: 0 0 0 24px rgba(220, 80, 80, 0); }
+  100% { transform: scale(0.85); box-shadow: 0 0 0 0 rgba(220, 80, 80, 0); }
+}
+.hotline-icon {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: rgba(220,80,80,0.2); border: 2px solid rgba(220,80,80,0.5);
+  display: grid; place-items: center;
+  font-size: 32px; color: #ff6b6b;
+  animation: pulseRing 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes urgencyBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.urgency-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #ff6b6b; display: inline-block;
+  animation: urgencyBlink 1.2s ease-in-out infinite;
+}
+.hotline-stat {
+  padding: 20px 28px; border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg); backdrop-filter: blur(8px);
+  text-align: center; transition: transform 0.25s;
+}
+.hotline-stat:hover { transform: translateY(-3px); }
+
+/* ── MONTHLY ECO CHALLENGE PROGRESS RINGS ───────────── */
+@keyframes ringFill {
+  from { stroke-dashoffset: 565; }
+}
+.challenge-ring {
+  transform: rotate(-90deg); transform-origin: center;
+}
+.ring-bg { fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 10; }
+.ring-fg {
+  fill: none; stroke-width: 10; stroke-linecap: round;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.4,0,0.2,1);
+}
+.challenge-card {
+  border-radius: 20px; padding: 28px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg); backdrop-filter: blur(12px);
+  text-align: center; position: relative; overflow: hidden;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s;
+}
+.challenge-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(6,90,72,0.2);
+}
+.challenge-card::after {
+  content: ''; position: absolute;
+  inset: 0; border-radius: 20px;
+  background: linear-gradient(135deg, rgba(6,90,72,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ══ ANIMAL PHOTO MOSAIC GALLERY ═══════════════════════════ */
+.animal-mosaic {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 320px 320px;
+  gap: 4px;
+  width: 100%;
+}
+.mosaic-large { grid-row: span 1; }
+.mosaic-small { grid-row: span 1; }
+
+.mosaic-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.mosaic-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+.mosaic-item:hover img {
+  transform: scale(1.08);
+}
+.mosaic-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7,7,10,0.95) 0%, rgba(7,7,10,0.5) 45%, transparent 75%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.mosaic-item:hover .mosaic-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+.mosaic-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(10,150,120,0.25);
+  border: 1px solid rgba(10,150,120,0.4);
+  border-radius: var(--r-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent-light);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  width: fit-content;
+}
+.mosaic-overlay h4 {
+  font-size: 20px;
+  color: var(--white);
+  margin: 0 0 4px;
+  font-family: var(--ff-display);
+}
+.mosaic-overlay p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.mosaic-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  background: rgba(10,150,120,0.2);
+  border: 1px solid rgba(10,150,120,0.5);
+  border-radius: var(--r-pill);
+  color: var(--accent-light);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.25s, color 0.25s;
+  width: fit-content;
+}
+.mosaic-btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+@media (max-width: 991px) {
+  .animal-mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 240px 240px 240px;
+  }
+  .mosaic-large { grid-column: span 2; }
+}
+@media (max-width: 567px) {
+  .animal-mosaic {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(6, 220px);
+  }
+  .mosaic-large { grid-column: span 1; }
+}
+
+/* ══ ADOPT FILTER TABS ══════════════════════════════════ */
+.adopt-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+.adopt-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 26px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-pill);
+  color: var(--gray);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+}
+.adopt-filter-btn:hover {
+  background: var(--glass-bg-strong);
+  border-color: var(--accent-light);
+  color: var(--white);
+}
+.adopt-filter-btn.active {
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  border-color: transparent;
+  color: var(--white);
+  box-shadow: 0 4px 20px -4px var(--glow);
+}
+
+/* ══ ADOPT CARD GRID ════════════════════════════════════ */
+.adopt-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+@media (max-width: 1200px) {
+  .adopt-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 767px) {
+  .adopt-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .adopt-grid { grid-template-columns: 1fr; }
+}
+.adopt-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s;
+  position: relative;
+}
+.adopt-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 24px 60px -16px rgba(0,0,0,0.6), 0 0 0 1px rgba(10,150,120,0.3) inset;
+  border-color: rgba(10,150,120,0.4);
+}
+.adopt-card.is-hidden { display: none; }
+
+.adopt-img-wrap {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+.adopt-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease);
+}
+.adopt-card:hover .adopt-img-wrap img {
+  transform: scale(1.07);
+}
+.adopt-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  z-index: 2;
+}
+.adopt-badge-new {
+  background: rgba(10,150,120,0.25);
+  color: var(--accent-light);
+  border-color: rgba(10,150,120,0.4);
+}
+.adopt-badge-urgent {
+  background: rgba(220,80,80,0.2);
+  color: #ff7b7b;
+  border-color: rgba(220,80,80,0.35);
+  animation: urgencyBlink 2s ease-in-out infinite;
+}
+.adopt-fav {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(7,7,10,0.65);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  color: var(--gray);
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.3s var(--ease);
+  z-index: 2;
+}
+.adopt-fav:hover, .adopt-fav.liked {
+  color: #ff6b8a;
+  border-color: rgba(255,107,138,0.5);
+  background: rgba(255,107,138,0.15);
+  transform: scale(1.15);
+}
+.adopt-fav.liked i { font-weight: 900; }
+
+.adopt-body {
+  padding: 20px;
+}
+.adopt-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+.adopt-name {
+  font-size: 18px;
+  color: var(--white);
+  margin: 0 0 3px;
+  font-family: var(--ff-display);
+}
+.adopt-breed {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+.adopt-age-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: rgba(10,150,120,0.15);
+  color: var(--accent-light);
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.adopt-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.adopt-traits span {
+  font-size: 11px;
+  color: var(--accent-light);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.adopt-traits span i {
+  font-size: 10px;
+  color: var(--accent);
+}
+.adopt-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.adopt-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 14px;
+  gap: 8px;
+}
+.adopt-location {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.adopt-location i { color: var(--accent-light); font-size: 11px; }
+.adopt-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  border: none;
+  border-radius: var(--r-pill);
+  color: var(--white);
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.adopt-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -4px var(--glow);
+  color: var(--white);
+}
+</style>
+</head>
+<body>
+
+<div class="page-loader" aria-hidden="true"><div class="loader-mark"></div></div>
+<div class="noise-overlay"></div>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="icon-pet-dog" viewBox="0 0 100 100">
+    <ellipse cx="30" cy="36" rx="13" ry="18" fill="currentColor" opacity=".85" transform="rotate(-25 30 36)"/>
+    <ellipse cx="70" cy="36" rx="13" ry="18" fill="currentColor" opacity=".85" transform="rotate(25 70 36)"/>
+    <circle cx="50" cy="55" r="29" fill="none" stroke="currentColor" stroke-width="3"/>
+    <ellipse cx="50" cy="65" rx="10" ry="7" fill="currentColor"/>
+    <circle cx="39" cy="50" r="3" fill="currentColor"/>
+    <circle cx="61" cy="50" r="3" fill="currentColor"/>
+  </symbol>
+  <symbol id="icon-pet-cat" viewBox="0 0 100 100">
+    <path d="M28 44 L19 14 L46 34 Z" fill="currentColor" opacity=".85"/>
+    <path d="M72 44 L81 14 L54 34 Z" fill="currentColor" opacity=".85"/>
+    <circle cx="50" cy="58" r="27" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M50 64 l-5 6 h10 Z" fill="currentColor"/>
+    <circle cx="40" cy="54" r="3" fill="currentColor"/>
+    <circle cx="60" cy="54" r="3" fill="currentColor"/>
+    <path d="M18 63 H37 M18 69 H35 M63 63 H82 M65 69 H82" stroke="currentColor" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="icon-pet-rabbit" viewBox="0 0 100 100">
+    <rect x="29" y="6" width="13" height="42" rx="6.5" fill="currentColor" opacity=".85" transform="rotate(-9 35.5 27)"/>
+    <rect x="58" y="6" width="13" height="42" rx="6.5" fill="currentColor" opacity=".85" transform="rotate(9 64.5 27)"/>
+    <circle cx="50" cy="62" r="25" fill="none" stroke="currentColor" stroke-width="3"/>
+    <ellipse cx="50" cy="69" rx="5.5" ry="4" fill="currentColor"/>
+    <circle cx="41" cy="58" r="2.6" fill="currentColor"/>
+    <circle cx="59" cy="58" r="2.6" fill="currentColor"/>
+  </symbol>
+  <symbol id="icon-leaf" viewBox="0 0 24 24">
+    <path d="M3 21c0-9 6-15 15-15-1 9-7 15-15 15Z" fill="currentColor" opacity=".9"/>
+    <path d="M5.5 18.5C9.5 13 13.5 9.5 18 7.5" stroke="#07070A" stroke-width="1" fill="none" opacity=".35"/>
+  </symbol>
+</svg>
+
+<header class="nav-wrap">
+  <nav class="navbar-glass">
+     <a href="index.html" class="brand">
+          <img src="logo1.webp" alt="" style="height: 44px; width: auto;">
+        </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="pets.html">Pets</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="donate.html" class="btn-glow d-none d-md-inline-flex">Donate</a>
+      <button class="nav-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-nav glass" style="position:fixed;top:78px;right:20px;left:20px;z-index:999;padding:18px;border-radius:18px;display:none;flex-direction:column;gap:6px;">
+  <a href="index.html" style="padding:12px 6px;">Home</a>
+  <a href="about.html" style="padding:12px 6px;">About</a>
+  <a href="services.html" style="padding:12px 6px;">Services</a>
+  <a href="pets.html" style="padding:12px 6px;">Pets</a>
+  <a href="blog.html" style="padding:12px 6px;">Blog</a>
+  <a href="contact.html" style="padding:12px 6px;">Contact</a>
+  <a href="donate.html" class="btn-glow" style="justify-content:center;margin-top:6px;">Donate</a>
+</div>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-video-wrap" id="videoWrap">
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto">
+      <source src="images/pets/hero_animal_3d.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="overlay-gradient"></div>
+  <div class="overlay-vignette"></div>
+  <div class="overlay-tint"></div>
+  <div class="overlay-grain"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-content">
+    <div class="hero-inner">
+      <div class="eyebrow-badge">
+        <div class="eyebrow-dot"></div>
+        Animal Rescue · Stackly-Conscious Care
+      </div>
+      <h1 class="hero-h1">
+        Every rescue<br>starts with<br>
+        <span class="accent-word">a home.</span>
+      </h1>
+      <p class="hero-sub">Stackly Paw connects abandoned and at-risk animals with verified, loving families — and funds shelters that run on solar power, not strain on volunteers.</p>
+      <div class="hero-actions">
+        <a href="pets.html" class="btn-glow-lg"><i class="fa-solid fa-paw"></i> Adopt a Companion</a>
+        <a href="donate.html" class="btn-glass-lg"><i class="fa-regular fa-heart"></i> Support a Rescue</a>
+      </div>
+      <div class="trust-strip">
+        <div class="avatar-stack">
+          <span style="background:linear-gradient(145deg,#5F9766,#365D47)">M</span>
+          <span style="background:linear-gradient(145deg,#7FB389,#365D47)">D</span>
+          <span style="background:linear-gradient(145deg,#365D47,#1f3329)">P</span>
+          <span style="background:linear-gradient(145deg,#5F9766,#7FB389)">+</span>
+        </div>
+        <p class="trust-text"><strong>150+ partner shelters</strong> across 24 states trust our network</p>
+      </div>
+    </div>
+    <!-- Floating right-side stat cards -->
+    <div class="hero-visual-side">
+      <div class="hero-card-float card-anim-1" style="animation-delay:0s; background:var(--glass-bg); backdrop-filter:blur(10px); padding:20px; border-radius:16px; border:1px solid var(--glass-border); display:flex; align-items:center; gap:16px; width:260px;">
+        <div class="hc-icon" style="background:rgba(10,150,120,0.15); width:44px; height:44px; border-radius:50%; display:grid; place-items:center; color:var(--accent-light);"><i class="fa-solid fa-paw"></i></div>
+        <div>
+          <div class="hc-label" style="font-size:12px; color:var(--muted);">Animals Rescued</div>
+          <div class="hc-value" style="font-size:20px; font-weight:700; color:var(--white);">12,400<span style="font-size:14px;color:var(--accent-light)">+</span></div>
+        </div>
+        <div class="hc-tag" style="margin-left:auto; font-size:11px; background:rgba(10,150,120,0.15); color:var(--accent-light); padding:2px 8px; border-radius:10px;">↑ 18%</div>
+      </div>
+      <div class="hero-card-float card-anim-2" style="animation-delay:0.8s; margin-right: 40px; background:var(--glass-bg); backdrop-filter:blur(10px); padding:20px; border-radius:16px; border:1px solid var(--glass-border); display:flex; align-items:center; gap:16px; width:260px;">
+        <div class="hc-icon" style="background: linear-gradient(135deg,#7FB389,#365D47); width:44px; height:44px; border-radius:50%; display:grid; place-items:center; color:var(--white);"><i class="fa-solid fa-house-chimney-heart"></i></div>
+        <div>
+          <div class="hc-label" style="font-size:12px; color:var(--muted);">Happy Adoptions</div>
+          <div class="hc-value" style="font-size:20px; font-weight:700; color:var(--white);">8,200<span style="font-size:14px;color:var(--accent-light)">+</span></div>
+        </div>
+        <div class="hc-tag" style="margin-left:auto; font-size:11px; background:rgba(10,150,120,0.15); color:var(--accent-light); padding:2px 8px; border-radius:10px;">↑ 24%</div>
+      </div>
+      <div class="hero-card-float card-anim-3" style="animation-delay:0.4s; background:var(--glass-bg); backdrop-filter:blur(10px); padding:20px; border-radius:16px; border:1px solid var(--glass-border); display:flex; align-items:center; gap:16px; width:260px;">
+        <div class="hc-icon" style="background: linear-gradient(135deg,#f9a825,#e65100); width:44px; height:44px; border-radius:50%; display:grid; place-items:center; color:white;"><i class="fa-solid fa-solar-panel"></i></div>
+        <div>
+          <div class="hc-label" style="font-size:12px; color:var(--muted);">Solar-Powered</div>
+          <div class="hc-value" style="font-size:20px; font-weight:700; color:var(--white);">100<span style="font-size:14px;color:#f9a825">%</span></div>
+        </div>
+        <div class="hc-tag" style="margin-left:auto; font-size:11px; background:rgba(249,168,37,0.15);color:#f9a825; padding:2px 8px; border-radius:10px;">Shelters</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="video-caption">
+    <div class="stat-pill">
+      <div class="stat-pill-icon"><i class="fa-solid fa-paw"></i></div>
+      <div class="stat-pill-text"><strong>12,400+</strong><span>Animals Rescued</span></div>
+    </div>
+    <div class="stat-pill">
+      <div class="stat-pill-icon"><i class="fa-solid fa-house-chimney-heart"></i></div>
+      <div class="stat-pill-text"><strong>8,200+</strong><span>Successful Adoptions</span></div>
+    </div>
+    <div class="stat-pill">
+      <div class="stat-pill-icon"><i class="fa-solid fa-solar-panel"></i></div>
+      <div class="stat-pill-text"><strong>100% Solar</strong><span>Powered Shelters</span></div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ══ LIVE IMPACT TICKER ════════════════════════════ -->
+<section class="section section-tight" id="live-ticker" style="background: rgba(7,7,10,0.98); border-bottom: 1px solid var(--glass-border);">
+  <div class="container-custom">
+    <div class="text-center mb-4" data-aos="fade-up">
+      <span class="eyebrow">Real Numbers. Real Impact.</span>
+    </div>
+    <div class="row g-4 text-center">
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="0">
+        <div class="glass glass-hover" style="padding: 32px 16px; height: 100%; position: relative; overflow: hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-light));border-radius:0;"></div>
+          <div style="width:48px;height:48px;border-radius:50%;background:rgba(10,150,120,0.15);display:grid;place-items:center;margin:0 auto 16px;font-size:20px;color:var(--accent-light);"><i class="fa-solid fa-paw"></i></div>
+          <strong class="stat-num" data-count="12400" data-suffix="+" style="font-size: clamp(30px, 4vw, 42px); color: var(--white); font-family: var(--ff-mono); font-weight: 800; display: block; margin-bottom: 8px;">0</strong>
+          <span style="font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;">Animals Rescued</span>
+        </div>
+      </div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass glass-hover" style="padding: 32px 16px; height: 100%; position: relative; overflow: hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#7FB389,#5F9766);border-radius:0;"></div>
+          <div style="width:48px;height:48px;border-radius:50%;background:rgba(51,201,166,0.15);display:grid;place-items:center;margin:0 auto 16px;font-size:20px;color:var(--accent-light);"><i class="fa-solid fa-solar-panel"></i></div>
+          <strong class="stat-num" data-count="150" data-suffix="+" style="font-size: clamp(30px, 4vw, 42px); color: var(--accent-light); font-family: var(--ff-mono); font-weight: 800; display: block; margin-bottom: 8px;">0</strong>
+          <span style="font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;">Solar Shelters</span>
+        </div>
+      </div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass glass-hover" style="padding: 32px 16px; height: 100%; position: relative; overflow: hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-light));border-radius:0;"></div>
+          <div style="width:48px;height:48px;border-radius:50%;background:rgba(10,150,120,0.15);display:grid;place-items:center;margin:0 auto 16px;font-size:20px;color:var(--accent-light);"><i class="fa-solid fa-house-chimney-heart"></i></div>
+          <strong class="stat-num" data-count="8200" data-suffix="+" style="font-size: clamp(30px, 4vw, 42px); color: var(--white); font-family: var(--ff-mono); font-weight: 800; display: block; margin-bottom: 8px;">0</strong>
+          <span style="font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;">Happy Families</span>
+        </div>
+      </div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="glass glass-hover" style="padding: 32px 16px; height: 100%; position: relative; overflow: hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#7FB389,#5F9766);border-radius:0;"></div>
+          <div style="width:48px;height:48px;border-radius:50%;background:rgba(51,201,166,0.15);display:grid;place-items:center;margin:0 auto 16px;font-size:20px;color:var(--accent-light);"><i class="fa-solid fa-leaf"></i></div>
+          <strong class="stat-num" data-count="90" data-suffix="%" style="font-size: clamp(30px, 4vw, 42px); color: var(--accent-light); font-family: var(--ff-mono); font-weight: 800; display: block; margin-bottom: 8px;">0</strong>
+          <span style="font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;">Carbon Saved</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ANIMAL PHOTO GALLERY ══════════════════════════════ -->
+<section class="section" id="animal-gallery" style="background: rgba(7,7,10,0.98); padding-bottom: 0;">
+  <div class="container-custom">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">Life at Stackly Paw</span>
+      <h2 class="section-title">Every Animal Has a Story</h2>
+      <p class="section-sub">From timid rescues to vibrant personalities — our shelters are full of love waiting to find a home. Browse real moments from our sanctuary.</p>
+    </div>
+  </div>
+
+  <!-- Mosaic Photo Grid -->
+  <div class="animal-mosaic" data-aos="fade-up" data-aos-delay="100">
+
+    <!-- Row 1: large + small + small -->
+    <div class="mosaic-item mosaic-large">
+      <img src="images/pets/pet_dog_golden.webp" alt="Golden retriever in green grass" loading="lazy">
+      <div class="mosaic-overlay">
+        <div class="mosaic-tag"><i class="fa-solid fa-paw"></i> Dogs</div>
+        <h4>Sunny, 8 months</h4>
+        <p>Golden Retriever · Austin Shelter</p>
+        <a href="pets.html" class="mosaic-btn">Meet Sunny →</a>
+      </div>
+    </div>
+
+    <div class="mosaic-item mosaic-small">
+      <img src="images/pets/pet_cat_tabby.webp" alt="Tabby cat with green eyes" loading="lazy">
+      <div class="mosaic-overlay">
+        <div class="mosaic-tag"><i class="fa-solid fa-cat"></i> Cats</div>
+        <h4>Luna, 2 years</h4>
+        <p>Tabby · Portland Hub</p>
+        <a href="pets.html" class="mosaic-btn">Meet Luna →</a>
+      </div>
+    </div>
+
+    <div class="mosaic-item mosaic-small">
+      <img src="images/pets/pet_rabbit_white.webp" alt="White rabbit in garden" loading="lazy">
+      <div class="mosaic-overlay">
+        <div class="mosaic-tag"><i class="fa-solid fa-star"></i> Small Pets</div>
+        <h4>Fern, 1 year</h4>
+        <p>White Rabbit · Rockies Hub</p>
+        <a href="pets.html" class="mosaic-btn">Meet Fern →</a>
+      </div>
+    </div>
+
+    <!-- Row 2: small + small + large -->
+    <div class="mosaic-item mosaic-small">
+      <img src="images/pets/pet_dog_labrador.webp" alt="Black labrador running" loading="lazy">
+      <div class="mosaic-overlay">
+        <div class="mosaic-tag"><i class="fa-solid fa-paw"></i> Dogs</div>
+        <h4>Biscuit, 1 year</h4>
+        <p>Black Lab · Chicago Hub</p>
+        <a href="pets.html" class="mosaic-btn">Meet Biscuit →</a>
+      </div>
+    </div>
+
+    <div class="mosaic-item mosaic-small">
+      <img src="images/pets/pet_cat_orange.webp" alt="Orange kitten playing" loading="lazy">
+      <div class="mosaic-overlay">
+        <div class="mosaic-tag"><i class="fa-solid fa-cat"></i> Cats</div>
+        <h4>Pepper, 6 months</h4>
+        <p>Orange Tabby · New York Hub</p>
+        <a href="pets.html" class="mosaic-btn">Meet Pepper →</a>
+      </div>
+    </div>
+
+    <div class="mosaic-item mosaic-large">
+      <img src="images/pets/animals_shelter.webp" alt="Animals at Stackly shelter" loading="lazy">
+      <div class="mosaic-overlay">
+        <div class="mosaic-tag"><i class="fa-solid fa-house-chimney-heart"></i> Our Shelter</div>
+        <h4>Life at Stackly Paw Sanctuary</h4>
+        <p>Solar-powered · Zero waste · Loving care</p>
+        <a href="about.html" class="mosaic-btn">Visit Our Shelter →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Gallery CTA -->
+  <div class="container-custom" style="padding-top: 40px; padding-bottom: 80px; text-align: center;" data-aos="fade-up">
+    <a href="pets.html" class="btn-glow" style="padding: 16px 40px; font-size: 16px;">
+      <i class="fa-solid fa-images"></i> View All Animals
+    </a>
+    <p style="margin-top: 16px; font-size: 13.5px; color: var(--muted);">Currently <strong style="color: var(--accent-light);">247 animals</strong> waiting for their forever home</p>
+  </div>
+</section>
+
+<!-- ══ FEATURED ADOPTABLE PETS ══════════════════════════ -->
+<section class="section" id="featured-pets" style="background: linear-gradient(180deg, rgba(7,7,10,0.97) 0%, rgba(10,18,13,0.95) 100%);">
+  <div class="bg-blob" style="width:500px;height:500px;background:var(--primary);top:20%;left:-160px;opacity:0.12;"></div>
+  <div class="bg-blob" style="width:400px;height:400px;background:var(--accent);bottom:10%;right:-120px;opacity:0.08;"></div>
+  <div class="container-custom">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">Available Now</span>
+      <h2 class="section-title">Meet Your Future Companion</h2>
+      <p class="section-sub">These rescued animals have been fully vetted, vaccinated, and are ready to find their forever home. Each one is special — could one be yours?</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="adopt-filters" data-aos="fade-up" data-aos-delay="80">
+      <button class="adopt-filter-btn active" data-filter="all"><i class="fa-solid fa-heart"></i> All Animals</button>
+      <button class="adopt-filter-btn" data-filter="dog"><i class="fa-solid fa-paw"></i> Dogs</button>
+      <button class="adopt-filter-btn" data-filter="cat"><i class="fa-solid fa-cat"></i> Cats</button>
+      <button class="adopt-filter-btn" data-filter="other"><i class="fa-solid fa-star"></i> Other Pets</button>
+    </div>
+
+    <!-- Pets Grid -->
+    <div class="adopt-grid" id="adoptGrid">
+
+      <!-- Dog: Sunny -->
+      <div class="adopt-card" data-pet="dog" data-aos="fade-up" data-aos-delay="0">
+        <div class="adopt-img-wrap">
+          <img src="images/pets/pet_dog_golden.webp" alt="Golden Retriever Sunny" loading="lazy">
+          <div class="adopt-badge adopt-badge-new">New Arrival</div>
+          <button class="adopt-fav" aria-label="Favourite"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="adopt-body">
+          <div class="adopt-top-row">
+            <div>
+              <h3 class="adopt-name">Sunny</h3>
+              <p class="adopt-breed">Golden Retriever · 8 months · Male</p>
+            </div>
+            <span class="adopt-age-badge">Puppy</span>
+          </div>
+          <div class="adopt-traits">
+            <span><i class="fa-solid fa-check-circle"></i> Vaccinated</span>
+            <span><i class="fa-solid fa-check-circle"></i> Neutered</span>
+            <span><i class="fa-solid fa-check-circle"></i> Kid-friendly</span>
+          </div>
+          <p class="adopt-desc">Sunny is a joyful golden bundle who loves morning runs and cuddles equally. Great with children and other pets.</p>
+          <div class="adopt-footer">
+            <span class="adopt-location"><i class="fa-solid fa-location-dot"></i> Austin, TX</span>
+            <a href="pets.html" class="adopt-cta-btn">Adopt Sunny</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cat: Luna -->
+      <div class="adopt-card" data-pet="cat" data-aos="fade-up" data-aos-delay="80">
+        <div class="adopt-img-wrap">
+          <img src="images/pets/pet_cat_tabby.webp" alt="Tabby Cat Luna" loading="lazy">
+          <div class="adopt-badge adopt-badge-urgent">Urgent</div>
+          <button class="adopt-fav" aria-label="Favourite"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="adopt-body">
+          <div class="adopt-top-row">
+            <div>
+              <h3 class="adopt-name">Luna</h3>
+              <p class="adopt-breed">Tabby Cat · 2 years · Female</p>
+            </div>
+            <span class="adopt-age-badge" style="background:rgba(51,201,166,0.15);color:#7FB389;">Adult</span>
+          </div>
+          <div class="adopt-traits">
+            <span><i class="fa-solid fa-check-circle"></i> Vaccinated</span>
+            <span><i class="fa-solid fa-check-circle"></i> Spayed</span>
+            <span><i class="fa-solid fa-check-circle"></i> Indoor cat</span>
+          </div>
+          <p class="adopt-desc">Luna is a calm, affectionate tabby who loves window perches and quiet companionship. Perfect for apartment living.</p>
+          <div class="adopt-footer">
+            <span class="adopt-location"><i class="fa-solid fa-location-dot"></i> Portland, OR</span>
+            <a href="pets.html" class="adopt-cta-btn">Adopt Luna</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dog: Husky Max -->
+      <div class="adopt-card" data-pet="dog" data-aos="fade-up" data-aos-delay="160">
+        <div class="adopt-img-wrap">
+          <img src="images/pets/pet_dog_husky.webp" alt="Husky dog Max" loading="lazy">
+          <div class="adopt-badge adopt-badge-new">Featured</div>
+          <button class="adopt-fav" aria-label="Favourite"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="adopt-body">
+          <div class="adopt-top-row">
+            <div>
+              <h3 class="adopt-name">Max</h3>
+              <p class="adopt-breed">Siberian Husky · 3 years · Male</p>
+            </div>
+            <span class="adopt-age-badge" style="background:rgba(51,201,166,0.15);color:#7FB389;">Adult</span>
+          </div>
+          <div class="adopt-traits">
+            <span><i class="fa-solid fa-check-circle"></i> Vaccinated</span>
+            <span><i class="fa-solid fa-check-circle"></i> Neutered</span>
+            <span><i class="fa-solid fa-check-circle"></i> High energy</span>
+          </div>
+          <p class="adopt-desc">Max is a majestic husky who thrives with active families. He loves hiking and cold weather. Eyes that melt hearts.</p>
+          <div class="adopt-footer">
+            <span class="adopt-location"><i class="fa-solid fa-location-dot"></i> Denver, CO</span>
+            <a href="pets.html" class="adopt-cta-btn">Adopt Max</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cat: Siamese Mochi -->
+      <div class="adopt-card" data-pet="cat" data-aos="fade-up" data-aos-delay="240">
+        <div class="adopt-img-wrap">
+          <img src="images/pets/pet_cat_siamese.webp" alt="Siamese cat Mochi" loading="lazy">
+          <div class="adopt-badge" style="background:rgba(100,181,246,0.2);color:#64b5f6;border-color:rgba(100,181,246,0.3);">Calm</div>
+          <button class="adopt-fav" aria-label="Favourite"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="adopt-body">
+          <div class="adopt-top-row">
+            <div>
+              <h3 class="adopt-name">Mochi</h3>
+              <p class="adopt-breed">Siamese · 4 years · Female</p>
+            </div>
+            <span class="adopt-age-badge" style="background:rgba(51,201,166,0.15);color:#7FB389;">Adult</span>
+          </div>
+          <div class="adopt-traits">
+            <span><i class="fa-solid fa-check-circle"></i> Vaccinated</span>
+            <span><i class="fa-solid fa-check-circle"></i> Spayed</span>
+            <span><i class="fa-solid fa-check-circle"></i> Gentle</span>
+          </div>
+          <p class="adopt-desc">Mochi is an elegant siamese with striking blue eyes and a calm temperament. She prefers quiet homes and is very loyal.</p>
+          <div class="adopt-footer">
+            <span class="adopt-location"><i class="fa-solid fa-location-dot"></i> New York, NY</span>
+            <a href="pets.html" class="adopt-cta-btn">Adopt Mochi</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dog: Beagle Penny -->
+      <div class="adopt-card" data-pet="dog" data-aos="fade-up" data-aos-delay="320">
+        <div class="adopt-img-wrap">
+          <img src="images/pets/pet_dog_beagle.webp" alt="Beagle puppy Penny" loading="lazy">
+          <div class="adopt-badge adopt-badge-new">New Arrival</div>
+          <button class="adopt-fav" aria-label="Favourite"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="adopt-body">
+          <div class="adopt-top-row">
+            <div>
+              <h3 class="adopt-name">Penny</h3>
+              <p class="adopt-breed">Beagle · 10 months · Female</p>
+            </div>
+            <span class="adopt-age-badge">Puppy</span>
+          </div>
+          <div class="adopt-traits">
+            <span><i class="fa-solid fa-check-circle"></i> Vaccinated</span>
+            <span><i class="fa-solid fa-check-circle"></i> Spayed</span>
+            <span><i class="fa-solid fa-check-circle"></i> Playful</span>
+          </div>
+          <p class="adopt-desc">Penny is a sweet beagle with the most expressive eyes. She loves sniffing adventures and playing with kids.</p>
+          <div class="adopt-footer">
+            <span class="adopt-location"><i class="fa-solid fa-location-dot"></i> Chicago, IL</span>
+            <a href="pets.html" class="adopt-cta-btn">Adopt Penny</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cat: Orange Kitten Zest -->
+      <div class="adopt-card" data-pet="cat" data-aos="fade-up" data-aos-delay="400">
+        <div class="adopt-img-wrap">
+          <img src="images/pets/pet_cat_orange.webp" alt="Orange kitten Zest" loading="lazy">
+          <div class="adopt-badge adopt-badge-new">Kitten</div>
+          <button class="adopt-fav" aria-label="Favourite"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="adopt-body">
+          <div class="adopt-top-row">
+            <div>
+              <h3 class="adopt-name">Zest</h3>
+              <p class="adopt-breed">Orange Tabby · 5 months · Male</p>
+            </div>
+            <span class="adopt-age-badge">Kitten</span>
+          </div>
+          <div class="adopt-traits">
+            <span><i class="fa-solid fa-check-circle"></i> Vaccinated</span>
+            <span><i class="fa-solid fa-check-circle"></i> Neutered</span>
+            <span><i class="fa-solid fa-check-circle"></i> Curious</span>
+          </div>
+          <p class="adopt-desc">Zest is full of life and curiosity. He plays all day and snuggles at night. A tiny bundle of sunshine in fur form.</p>
+          <div class="adopt-footer">
+            <span class="adopt-location"><i class="fa-solid fa-location-dot"></i> San Francisco, CA</span>
+            <a href="pets.html" class="adopt-cta-btn">Adopt Zest</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rabbit: Fern -->
+      <div class="adopt-card" data-pet="other" data-aos="fade-up" data-aos-delay="480">
+        <div class="adopt-img-wrap">
+          <img src="images/pets/pet_rabbit_white.webp" alt="White rabbit Fern" loading="lazy">
+          <div class="adopt-badge" style="background:rgba(165,214,167,0.2);color:#a5d6a7;border-color:rgba(165,214,167,0.3);">Gentle</div>
+          <button class="adopt-fav" aria-label="Favourite"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="adopt-body">
+          <div class="adopt-top-row">
+            <div>
+              <h3 class="adopt-name">Fern</h3>
+              <p class="adopt-breed">White Rabbit · 1 year · Female</p>
+            </div>
+            <span class="adopt-age-badge" style="background:rgba(51,201,166,0.15);color:#7FB389;">Adult</span>
+          </div>
+          <div class="adopt-traits">
+            <span><i class="fa-solid fa-check-circle"></i> Vaccinated</span>
+            <span><i class="fa-solid fa-check-circle"></i> Spayed</span>
+            <span><i class="fa-solid fa-check-circle"></i> Litter trained</span>
+          </div>
+          <p class="adopt-desc">Fern is a gentle, fluffy rabbit who loves fresh greens and soft hay beds. Litter-trained and very tidy companion.</p>
+          <div class="adopt-footer">
+            <span class="adopt-location"><i class="fa-solid fa-location-dot"></i> Denver, CO</span>
+            <a href="pets.html" class="adopt-cta-btn">Adopt Fern</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dog: Biscuit Lab -->
+      <div class="adopt-card" data-pet="dog" data-aos="fade-up" data-aos-delay="560">
+        <div class="adopt-img-wrap">
+          <img src="images/pets/pet_dog_labrador.webp" alt="Black lab Biscuit" loading="lazy">
+          <div class="adopt-badge adopt-badge-urgent">Urgent</div>
+          <button class="adopt-fav" aria-label="Favourite"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="adopt-body">
+          <div class="adopt-top-row">
+            <div>
+              <h3 class="adopt-name">Biscuit</h3>
+              <p class="adopt-breed">Black Lab · 1.5 years · Male</p>
+            </div>
+            <span class="adopt-age-badge" style="background:rgba(51,201,166,0.15);color:#7FB389;">Young</span>
+          </div>
+          <div class="adopt-traits">
+            <span><i class="fa-solid fa-check-circle"></i> Vaccinated</span>
+            <span><i class="fa-solid fa-check-circle"></i> Neutered</span>
+            <span><i class="fa-solid fa-check-circle"></i> Trained</span>
+          </div>
+          <p class="adopt-desc">Biscuit is an energetic lab who needs an active owner. Fully obedience trained and a loyal running companion.</p>
+          <div class="adopt-footer">
+            <span class="adopt-location"><i class="fa-solid fa-location-dot"></i> Chicago, IL</span>
+            <a href="pets.html" class="adopt-cta-btn">Adopt Biscuit</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /adoptGrid -->
+
+    <!-- View More CTA -->
+    <div style="text-align: center; margin-top: 56px;" data-aos="fade-up">
+      <a href="pets.html" class="btn-glow" style="padding: 16px 44px; font-size: 16px;">
+        <i class="fa-solid fa-paw"></i> Browse All 247 Animals
+      </a>
+      <p style="margin-top: 14px; font-size: 13px; color: var(--muted);">New rescues added every week · Free 30-day adoption trial</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ADOPTION MOMENT FEATURE ═══════════════════════════ -->
+<section class="section section-tight" id="adoption-moment" style="background: rgba(7,7,10,0.99);">
+  <div class="container-custom">
+    <div class="row g-0 align-items-stretch" style="border-radius: 28px; overflow: hidden; border: 1px solid var(--glass-border);">
+      <!-- Photo side -->
+      <div class="col-lg-6" style="position: relative; min-height: 420px;">
+        <img src="images/pets/pet_adoption.webp" alt="Happy family adopting a dog" loading="lazy"
+          style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div style="position:absolute;inset:0;background:linear-gradient(to right, transparent 50%, rgba(7,7,10,0.95) 100%);"></div>
+        <!-- Float badge -->
+        <div style="position:absolute;bottom:28px;left:28px;background:rgba(7,7,10,0.8);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:16px;padding:14px 20px;display:flex;align-items:center;gap:12px;" data-aos="fade-up">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--primary));display:grid;place-items:center;color:white;font-size:16px;"><i class="fa-solid fa-heart"></i></div>
+          <div>
+            <strong style="font-size:15px;color:var(--white);display:block;">8,200+ Adoptions</strong>
+            <span style="font-size:12px;color:var(--muted);">and counting this year</span>
+          </div>
+        </div>
+      </div>
+      <!-- Text side -->
+      <div class="col-lg-6" style="background:rgba(10,14,12,0.95);padding:56px 48px;display:flex;flex-direction:column;justify-content:center;" data-aos="fade-left">
+        <span class="eyebrow" style="margin-bottom:20px;">The StacklyPaw Promise</span>
+        <h2 style="font-size:clamp(26px,3.5vw,40px);color:var(--white);margin-bottom:20px;line-height:1.2;">Every adoption is a<br><span style="background:linear-gradient(100deg,var(--accent-light),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;">new beginning.</span></h2>
+        <p style="font-size:15.5px;color:var(--muted);line-height:1.75;margin-bottom:32px;">When you adopt through StacklyPaw, you don't just gain a companion — you give a rescued animal a second chance at life. Every adoption is backed by a 30-day safety trial, free lifetime vet-line access, and a dedicated care coordinator.</p>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:36px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(10,150,120,0.15);display:grid;place-items:center;flex-shrink:0;color:var(--accent-light);"><i class="fa-solid fa-shield-heart"></i></div>
+            <span style="font-size:14.5px;color:var(--gray);">30-day safety trial — return if it's not the right fit</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(10,150,120,0.15);display:grid;place-items:center;flex-shrink:0;color:var(--accent-light);"><i class="fa-solid fa-stethoscope"></i></div>
+            <span style="font-size:14.5px;color:var(--gray);">Free lifetime vet-line for questions and guidance</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(10,150,120,0.15);display:grid;place-items:center;flex-shrink:0;color:var(--accent-light);"><i class="fa-solid fa-solar-panel"></i></div>
+            <span style="font-size:14.5px;color:var(--gray);">All animals from 100% solar-powered stackly-shelters</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="pets.html" class="btn-glow"><i class="fa-solid fa-paw"></i> Start Adoption</a>
+          <a href="about.html" class="btn-glass"><i class="fa-solid fa-info-circle"></i> Learn More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ECO-MATCH INTERACTIVE QUIZ ════════════════════════ -->
+<section class="section" id="eco-match" style="background: linear-gradient(180deg, rgba(7,7,10,0.98) 0%, rgba(15,22,17,0.7) 100%);">
+  <div class="container-custom">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">Interactive Match</span>
+      <h2 class="section-title">Find Your Stackly-Match</h2>
+      <p class="section-sub">Take our 3-step lifestyle matching quiz. We match you with the pet type that fits your space, routine, and household footprint.</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-7" data-aos="fade-up">
+        <div class="glass" style="padding: 44px; min-height: 380px; position: relative;">
+          
+          <!-- Step 1: Space -->
+          <div id="step-1">
+            <span class="eyebrow" style="margin-bottom: 8px;">Step 01 / 03</span>
+            <h3 style="font-size: 24px; color: var(--white); margin-bottom: 24px;">What is your primary living environment?</h3>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <button class="quiz-opt" data-q="1" data-val="apartment"><i class="fa-solid fa-building"></i> Apartment or Studio (No yard)</button>
+              <button class="quiz-opt" data-q="1" data-val="house"><i class="fa-solid fa-house"></i> Suburban House (Fenced yard)</button>
+              <button class="quiz-opt" data-q="1" data-val="rural"><i class="fa-solid fa-tree"></i> Rural Acreage / Farm</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Activity -->
+          <div id="step-2" class="d-none">
+            <span class="eyebrow" style="margin-bottom: 8px;">Step 02 / 03</span>
+            <h3 style="font-size: 24px; color: var(--white); margin-bottom: 24px;">How active is your weekly routine?</h3>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <button class="quiz-opt" data-q="2" data-val="relaxed"><i class="fa-solid fa-couch"></i> Cozy &amp; Relaxed (Quiet indoor hobbies)</button>
+              <button class="quiz-opt" data-q="2" data-val="moderate"><i class="fa-solid fa-shoe-prints"></i> Moderate (Daily neighborhood walks)</button>
+              <button class="quiz-opt" data-q="2" data-val="active"><i class="fa-solid fa-person-running"></i> High Energy (Running, hiking, outdoors)</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Household -->
+          <div id="step-3" class="d-none">
+            <span class="eyebrow" style="margin-bottom: 8px;">Step 03 / 03</span>
+            <h3 style="font-size: 24px; color: var(--white); margin-bottom: 24px;">Who shares your living space?</h3>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <button class="quiz-opt" data-q="3" data-val="kids"><i class="fa-solid fa-child"></i> Families with young children</button>
+              <button class="quiz-opt" data-q="3" data-val="pets"><i class="fa-solid fa-cat"></i> Other resident dogs or cats</button>
+              <button class="quiz-opt" data-q="3" data-val="alone"><i class="fa-solid fa-user"></i> Solo household / Adult couple only</button>
+            </div>
+          </div>
+
+          <!-- Step 4: Result -->
+          <div id="quiz-result" class="d-none" style="text-align: center; opacity: 0;">
+            <div style="width:72px; height:72px; border-radius:50%; background:rgba(10,150,120,0.15); display:grid; place-items:center; margin:0 auto 20px;">
+              <i id="res-icon" class="fa-solid fa-paw" style="font-size: 32px; color: var(--accent-light);"></i>
+            </div>
+            <span class="eyebrow" style="margin-bottom: 8px; color: var(--accent-light);">Your Recommended Match</span>
+            <h3 id="res-title" style="font-size: 24px; color: var(--white); margin-bottom: 14px;">Calm Companion</h3>
+            <p id="res-desc" style="font-size: 14.5px; color: var(--muted); line-height: 1.6; max-width: 500px; margin: 0 auto 24px;"></p>
+            <div style="display: flex; gap: 14px; justify-content: center;">
+              <a href="pets.html" class="btn-glow"><i class="fa-solid fa-arrow-right"></i> Browse Matches</a>
+              <button onclick="resetQuiz()" class="btn-glass"><i class="fa-solid fa-rotate-left"></i> Retake Quiz</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GREEN SHELTER TECH SHOWCASE ══════════════════════ -->
+<section class="section" id="green-tech" style="background: rgba(7,7,10,0.96);">
+  <div class="container-custom">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">Zero Waste Care</span>
+      <h2 class="section-title">Green Shelter Tech</h2>
+      <p class="section-sub">We build our physical hubs to consume zero net energy, minimizing operational overhead so every dollar you give goes straight to medical care and feed.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4" data-aos="fade-up">
+        <div class="glass green-card" style="padding: 32px;">
+          <div style="width:48px;height:48px;border-radius:50%;background:rgba(10,150,120,0.15);display:grid;place-items:center;margin-bottom:20px;color:var(--accent-light);"><i class="fa-solid fa-solar-panel" style="font-size: 20px;"></i></div>
+          <h3 style="font-size: 19px; color: var(--white); margin-bottom: 12px;">Solar Grid Integration</h3>
+          <p style="font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 0;">Our shelters run off self-contained battery storage packs. Excess solar energy is fed back into municipal grids to sponsor nearby foster homes' electric bills.</p>
+        </div>
+      </div>
+
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass green-card" style="padding: 32px;">
+          <div style="width:48px;height:48px;border-radius:50%;background:rgba(10,150,120,0.15);display:grid;place-items:center;margin-bottom:20px;color:var(--accent-light);"><i class="fa-solid fa-seedling" style="font-size: 20px;"></i></div>
+          <h3 style="font-size: 19px; color: var(--white); margin-bottom: 12px;">Organic Compostable Bedding</h3>
+          <p style="font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 0;">By sourcing local agricultural hemp and bamboo residues, we provide zero-dust, organic beds that are decomposed into premium fertilizer for public gardens.</p>
+        </div>
+      </div>
+
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass green-card" style="padding: 32px;">
+          <div style="width:48px;height:48px;border-radius:50%;background:rgba(10,150,120,0.15);display:grid;place-items:center;margin-bottom:20px;color:var(--accent-light);"><i class="fa-solid fa-droplet" style="font-size: 20px;"></i></div>
+          <h3 style="font-size: 19px; color: var(--white); margin-bottom: 12px;">Greywater Filtration Loops</h3>
+          <p style="font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 0;">Sanctuary washing lanes utilize state-of-the-art sand-and-charcoal loop filters, reclaiming 85% of municipal water volume for landscaping and pen cooling.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VIRTUAL BLUEPRINT SANCTUARY TOUR ════════════════ -->
+<section class="section" id="shelter-tour" style="background: rgba(7,7,10,0.98);">
+  <div class="container-custom">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">Virtual Walkthrough</span>
+      <h2 class="section-title">Sanctuary Blueprint Tour</h2>
+      <p class="section-sub">Interact with the layout blueprint of our certified stackly-shelters. Click the pulsing green beacons to explore our custom zero-waste design specs.</p>
+    </div>
+
+    <div class="row g-5 align-items-center">
+      <!-- Blueprint Column -->
+      <div class="col-lg-7" data-aos="fade-right">
+        <div class="blueprint-container">
+          <!-- Simulated vector blueprint background lines -->
+          <svg viewBox="0 0 600 380" style="width: 100%; height: 100%; position: absolute; inset: 0; pointer-events: none;" stroke="rgba(255,255,255,0.06)" stroke-width="1" fill="none">
+            <rect x="20" y="20" width="560" height="340" rx="10" />
+            <line x1="200" y1="20" x2="200" y2="360" />
+            <line x1="420" y1="20" x2="420" y2="360" />
+            <line x1="20" y1="180" x2="580" y2="180" stroke-dasharray="3 5" />
+            <!-- Building labels in blueprint font -->
+            <text x="40" y="50" fill="rgba(255,255,255,0.25)" font-family="monospace" font-size="10">ZONE A: OFF-GRID BATTERY DEPOT</text>
+            <text x="220" y="50" fill="rgba(255,255,255,0.25)" font-family="monospace" font-size="10">ZONE B: INSULATED SOLAR RUNS</text>
+            <text x="440" y="50" fill="rgba(255,255,255,0.25)" font-family="monospace" font-size="10">ZONE C: WATER RECLAMATION LOOPS</text>
+          </svg>
+
+          <!-- Interactive Pulsing Beacons -->
+          <button class="blueprint-hotspot active" data-spot="solar" style="top: 25%; left: 18%;" aria-label="Explore Solar Grid"></button>
+          <button class="blueprint-hotspot" data-spot="kennels" style="top: 45%; left: 52%;" aria-label="Explore Kennels"></button>
+          <button class="blueprint-hotspot" data-spot="filtration" style="top: 75%; left: 80%;" aria-label="Explore Filtration System"></button>
+        </div>
+      </div>
+
+      <!-- Tour Detail Card Column -->
+      <div class="col-lg-5" data-aos="fade-left">
+        <div class="glass" style="padding: 40px; min-height: 280px; display: flex; flex-direction: column; justify-content: center;">
+          <div class="tour-card" id="tour-detail-solar">
+            <span class="eyebrow" style="margin-bottom: 12px; color: var(--accent-light);">Battery Depot &amp; Grid</span>
+            <h3 style="font-size: 22px; color: var(--white); margin-bottom: 14px;">Off-Grid Solar Integration</h3>
+            <p style="font-size: 14.5px; color: var(--muted); line-height: 1.6;">Our shelters operate via high-efficiency rooftop PV arrays coupled with smart lithium phosphate storage blocks. This isolates our facilities from local utility brownouts and lowers power draw overhead to zero.</p>
+          </div>
+          <div class="tour-card d-none" id="tour-detail-kennels">
+            <span class="eyebrow" style="margin-bottom: 12px; color: var(--accent-light);">Thermal Insulation</span>
+            <h3 style="font-size: 22px; color: var(--white); margin-bottom: 14px;">Insulated Solar Runs</h3>
+            <p style="font-size: 14.5px; color: var(--muted); line-height: 1.6;">Constructed from high-density pressed eco-bricks, our animal runs maintain structural thermal mass. They absorb ambient heat during peak hours and release it slowly at night, minimizing mechanical heating requirements.</p>
+          </div>
+          <div class="tour-card d-none" id="tour-detail-filtration">
+            <span class="eyebrow" style="margin-bottom: 12px; color: var(--accent-light);">Recycled Water Loop</span>
+            <h3 style="font-size: 22px; color: var(--white); margin-bottom: 14px;">Rainwater &amp; Greywater loops</h3>
+            <p style="font-size: 14.5px; color: var(--muted); line-height: 1.6;">Rooftop gutter pipes channel rainwater into underground cistern tanks. Recovered kennel washing water is routed through sand filters and UV chambers, returning clean water back to irrigation and cooling pools.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INTERACTIVE NETWORK MAP ══════════════════════════ -->
+<section class="section" id="network-map" style="background: linear-gradient(180deg, rgba(7,7,10,0.96) 0%, rgba(7,7,10,0.98) 100%);">
+  <div class="container-custom">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow">Local Impact</span>
+      <h2 class="section-title">Active Shelter Network</h2>
+    </div>
+
+    <div class="row g-5 align-items-center">
+      <!-- Interactive Map Panel -->
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="map-visual" style="position:relative; width: 100%; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; padding: 24px;">
+          
+          <!-- Simple abstract wireframe map representation -->
+          <svg viewBox="0 0 400 300" style="width:100%; height:100%; opacity: 0.15; position:absolute; inset: 0;" fill="none" stroke="var(--white)" stroke-width="1.5">
+            <path d="M50,150 L100,100 L180,80 L240,110 L300,70 L350,130 L290,190 L220,240 L160,200 L90,230 Z" />
+            <path d="M100,100 L220,240 M180,80 L160,200 M240,110 L290,190" stroke-dasharray="4 6" opacity="0.6"/>
+          </svg>
+
+          <!-- Hotspot Buttons -->
+          <button class="map-hub-btn active" data-hub="southwest" style="position:absolute; bottom:30%; left:25%;"><i class="fa-solid fa-tower-broadcast"></i> Southwest</button>
+          <button class="map-hub-btn" data-hub="rockies" style="position:absolute; top:35%; left:30%;"><i class="fa-solid fa-tower-broadcast"></i> Rockies</button>
+          <button class="map-hub-btn" data-hub="northeast" style="position:absolute; top:25%; right:20%;"><i class="fa-solid fa-tower-broadcast"></i> Northeast</button>
+          <button class="map-hub-btn" data-hub="midwest" style="position:absolute; top:42%; right:38%;"><i class="fa-solid fa-tower-broadcast"></i> Midwest</button>
+        </div>
+      </div>
+
+      <!-- Detail Card Panel -->
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="glass" style="padding: 40px; min-height: 340px; display:flex; flex-direction:column; justify-content:center;">
+          <h3 id="hub-name" style="font-size: 24px; color: var(--white); margin-bottom: 14px;">Southwest Hub (Austin HQ)</h3>
+          <p id="hub-desc" style="font-size: 15px; color: var(--muted); line-height: 1.65; margin-bottom: 28px;">Spanning Texas, New Mexico, and Arizona, our founding region excels in high-efficiency solar grid integration and houses our primary organic bedding distribution depot.</p>
+          
+          <div class="row g-4">
+            <div class="col-6">
+              <span style="font-size: 12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; display:block; margin-bottom:4px;">Active Hubs</span>
+              <strong id="hub-shelters" style="font-size: 24px; color: var(--white); font-family: var(--ff-mono);">58</strong>
+            </div>
+            <div class="col-6">
+              <span style="font-size: 12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; display:block; margin-bottom:4px;">Solar Capacity</span>
+              <strong id="hub-solar" style="font-size: 24px; color: var(--accent-light); font-family: var(--ff-mono);">480 kW</strong>
+            </div>
+            <div class="col-6">
+              <span style="font-size: 12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; display:block; margin-bottom:4px;">Foster Homes</span>
+              <strong id="hub-fosters" style="font-size: 24px; color: var(--white); font-family: var(--ff-mono);">1,240</strong>
+            </div>
+            <div class="col-6">
+              <span style="font-size: 12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; display:block; margin-bottom:4px;">Animals Saved</span>
+              <strong id="hub-rescued" style="font-size: 24px; color: var(--accent-light); font-family: var(--ff-mono);">6,850+</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ECO-BRICK SPONSOR CALCULATOR ═════════════════════ -->
+<section class="section" id="eco-brick" style="background: rgba(7,7,10,0.98);">
+  <div class="container-custom">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">Micro-Sponsorship</span>
+      <h2 class="section-title">Eco-Brick Build Calculator</h2>
+      <p class="section-sub">Calculate the physical footprint of your micro-donation. Sponsoring recycled bricks funds safe, low-waste sanctuary enclosures.</p>
+    </div>
+
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="glass" style="padding: 40px;">
+          <h3 style="font-size: 22px; color: var(--white); margin-bottom: 20px;">Adjust Your Sponsorship</h3>
+          <p style="font-size: 14.5px; color: var(--muted); margin-bottom: 32px;">Drag the slider below to select the number of compressed plastic Eco-Bricks you would like to sponsor. See how your contribution translates directly into sanctuary area.</p>
+          
+          <!-- Calculator Slider -->
+          <div class="field" style="margin-bottom: 0;">
+            <label for="brick-slider" style="display:flex; justify-content:space-between; margin-bottom:12px; font-weight: 600;">
+              <span>Bricks to Sponsor</span>
+              <span style="font-family: var(--ff-mono); color: var(--accent-light);" id="slider-count">100 Bricks</span>
+            </label>
+            <input type="range" class="w-100" id="brick-slider" min="10" max="500" value="100" step="10" style="accent-color: var(--accent);">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="glass" style="padding: 32px; background: rgba(7,7,10,0.4);">
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px;">
+              <span style="font-size: 14px; color:var(--muted);">Sponsorship Cost (USD)</span>
+              <strong id="brick-cost" style="font-size: 22px; color: var(--white); font-family: var(--ff-mono);">$50.00</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px;">
+              <span style="font-size: 14px; color:var(--muted);">Shelter Wall Area Covered</span>
+              <strong id="brick-area" style="font-size: 20px; color: var(--white); font-family: var(--ff-mono);">12.0 sq. ft.</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size: 14px; color:var(--muted);">Physical Animal Pen Capacity</span>
+              <strong id="brick-capacity" style="font-size: 20px; color: var(--accent-light); font-family: var(--ff-mono);">Sponsors 1 Dog Pen Wall</strong>
+            </div>
+          </div>
+          <div style="margin-top: 28px;">
+            <a href="donate.html" class="btn-glow w-100 justify-content-center" style="padding: 14px;"><i class="fa-solid fa-hammer"></i> Sponsor This Build</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SUSTAINABLE RESCUE LIFECYCLE ═════════════════════ -->
+<section class="section" id="rescue-lifecycle" style="background: rgba(7,7,10,0.96); padding-top:0;">
+  <div class="container-custom">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">The Pipeline</span>
+      <h2 class="section-title">The Sustainable Rescue Lifecycle</h2>
+      <p class="section-sub">See how we bridge ecological technology with compassionate animal rescue, ensuring every dollar spent builds a circular, low-waste sanctuary ecosystem.</p>
+    </div>
+
+    <!-- Timeline Progress Bar & Nodes -->
+    <div class="position-relative mx-auto my-5" style="max-width: 800px; padding: 20px 0;" data-aos="fade-up">
+      <div style="position: absolute; top: 50%; left: 0; right: 0; height: 4px; background: var(--glass-border); transform: translateY(-50%); z-index: 1;">
+        <div id="lifecycle-progress" style="width: 25%; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light)); transition: width 0.4s ease;"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; position: relative; z-index: 2;">
+        <button class="step-node active" data-step="1" aria-label="Step 1: Recycle">1</button>
+        <button class="step-node" data-step="2" aria-label="Step 2: Construct">2</button>
+        <button class="step-node" data-step="3" aria-label="Step 3: Rehabilitate">3</button>
+        <button class="step-node" data-step="4" aria-label="Step 4: Rehome">4</button>
+      </div>
+    </div>
+
+    <!-- Active Step Detail Card -->
+    <div class="row justify-content-center" data-aos="fade-up">
+      <div class="col-lg-8">
+        <div class="glass" style="padding: 40px; min-height: 240px; position: relative; overflow: hidden;">
+          <div class="lifecycle-card active" id="lc-step-1">
+            <span class="eyebrow" style="margin-bottom: 12px; color: var(--accent-light);">Phase 01 — Materials Triage</span>
+            <h3 style="font-size: 22px; color: var(--white); margin-bottom: 14px;">Waste Recycled into Eco-Bricks</h3>
+            <p style="font-size: 14.5px; color: var(--muted); line-height: 1.6;">We salvage municipal plastic waste and compress it with post-consumer agricultural fibres to create high-density, fireproof, structural blocks. This redirects local landfill waste to serve as the building blocks for our animal sanctuaries.</p>
+          </div>
+          <div class="lifecycle-card d-none" id="lc-step-2">
+            <span class="eyebrow" style="margin-bottom: 12px; color: var(--accent-light);">Phase 02 — Construction</span>
+            <h3 style="font-size: 22px; color: var(--white); margin-bottom: 14px;">Solar Panel &amp; Kennel Assembly</h3>
+            <p style="font-size: 14.5px; color: var(--muted); line-height: 1.6;">Contractors build high-efficiency insulated shelters using our Eco-Bricks. We install grid-tied solar panels and greywater filters, reducing operating energy overhead by up to 90% before the first animal arrives.</p>
+          </div>
+          <div class="lifecycle-card d-none" id="lc-step-3">
+            <span class="eyebrow" style="margin-bottom: 12px; color: var(--accent-light);">Phase 03 — Care &amp; Feeding</span>
+            <h3 style="font-size: 22px; color: var(--white); margin-bottom: 14px;">Eco-Rehabilitation</h3>
+            <p style="font-size: 14.5px; color: var(--muted); line-height: 1.6;">Animals entering the shelter receive full veterinary screening, vaccines, and spaying/neutering. They rest on hypoallergenic hemp bedding, and their kennels are washed with filtered greywater, creating a healthy sanctuary experience.</p>
+          </div>
+          <div class="lifecycle-card d-none" id="lc-step-4">
+            <span class="eyebrow" style="margin-bottom: 12px; color: var(--accent-light);">Phase 04 — Placement</span>
+            <h3 style="font-size: 22px; color: var(--white); margin-bottom: 14px;">Responsible Rehoming</h3>
+            <p style="font-size: 14.5px; color: var(--muted); line-height: 1.6;">Using our digital matching algorithms, we connect dogs, cats, and rabbits with verified adopters. Every adoption is backed by a 30-day safety trial window and free, lifetime vet line access to assure the companion's permanent comfort.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VOLUNTEER ROLE MATCHER ═══════════════════════════ -->
+<section class="section" id="volunteer-matcher" style="background: rgba(7,7,10,0.98); padding-top: 0; padding-bottom: 80px;">
+  <div class="bg-blob" style="width:340px;height:340px;background:var(--primary);top:20%;right:-100px;opacity:0.25;"></div>
+  <div class="container-custom">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">Get Involved</span>
+      <h2 class="section-title">Volunteer Talent Matcher</h2>
+      <p class="section-sub">Have a skill you'd like to share? Select your top talents below, and we will match you with the most impactful volunteer role in our green sanctuary network.</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8" data-aos="fade-up">
+        <div class="glass" style="padding: 44px; text-align: center;">
+          <h3 style="font-size: 20px; color: var(--white); margin-bottom: 24px;">Select all skills that apply to you:</h3>
+          
+          <!-- Skill Badges Container -->
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 32px;">
+            <button class="skill-badge" data-skill="media"><i class="fa-solid fa-camera"></i> Photography &amp; Video</button>
+            <button class="skill-badge" data-skill="driving"><i class="fa-solid fa-car"></i> Driving / Transport</button>
+            <button class="skill-badge" data-skill="tech"><i class="fa-solid fa-laptop-code"></i> Coding &amp; Web Design</button>
+            <button class="skill-badge" data-skill="animals"><i class="fa-solid fa-handshake-angle"></i> Animal Care &amp; Feeding</button>
+            <button class="skill-badge" data-skill="events"><i class="fa-solid fa-bullhorn"></i> Event Coordination</button>
+          </div>
+
+          <button class="btn-glow" id="match-skills-btn" style="padding: 14px 32px;"><i class="fa-solid fa-wand-magic-sparkles"></i> Match My Talents</button>
+
+          <!-- Match Result Box -->
+          <div class="d-none" id="matcher-result" style="margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--glass-border);">
+            <span class="eyebrow" style="margin-bottom: 8px;">Recommended Role</span>
+            <h4 id="role-title" style="font-size: 22px; color: var(--white); margin-bottom: 12px;">Sanctuary Care Coordinator</h4>
+            <p id="role-desc" style="font-size: 14px; color: var(--muted); max-width: 500px; margin: 0 auto 24px;">You will assist our verified solar shelters in hands-on care, daily walks, and pen maintenance, ensuring rescues enjoy clean and healthy environments.</p>
+            <a href="services.html#volunteer" class="btn-glass"><i class="fa-solid fa-paper-plane"></i> Apply for this Role</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INFINITE PARTNER LOGO MARQUEE ════════════════════ -->
+<section id="partners-marquee" style="background: rgba(7,7,10,0.98); padding: 40px 0 0 0;">
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <!-- First cycle of logos -->
+      <div class="marquee-item"><i class="fa-solid fa-leaf"></i> EcoEarth Coalition</div>
+      <div class="marquee-item"><i class="fa-solid fa-solar-panel"></i> SunGlow Technologies</div>
+      <div class="marquee-item"><i class="fa-solid fa-seedling"></i> OrganicHemp Co.</div>
+      <div class="marquee-item"><i class="fa-solid fa-hands-holding-circle"></i> CleanPlanet Alliance</div>
+      <div class="marquee-item"><i class="fa-solid fa-shield-heart"></i> SafePaws Foundation</div>
+      <div class="marquee-item"><i class="fa-solid fa-droplet"></i> AquaCycle Systems</div>
+      <!-- Second identical cycle of logos (creates seamless scroll loop) -->
+      <div class="marquee-item"><i class="fa-solid fa-leaf"></i> EcoEarth Coalition</div>
+      <div class="marquee-item"><i class="fa-solid fa-solar-panel"></i> SunGlow Technologies</div>
+      <div class="marquee-item"><i class="fa-solid fa-seedling"></i> OrganicHemp Co.</div>
+      <div class="marquee-item"><i class="fa-solid fa-hands-holding-circle"></i> CleanPlanet Alliance</div>
+      <div class="marquee-item"><i class="fa-solid fa-shield-heart"></i> SafePaws Foundation</div>
+      <div class="marquee-item"><i class="fa-solid fa-droplet"></i> AquaCycle Systems</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ECO PET CARE TIPS FLIP CARDS ═══════════════════ -->
+<section class="section" id="eco-tips" style="background: linear-gradient(180deg, rgba(7,7,10,0.98) 0%, rgba(12,22,15,0.85) 100%);">
+  <div class="bg-blob" style="width:400px;height:400px;background:var(--primary);bottom:-100px;left:-80px;opacity:0.18;"></div>
+  <div class="container-custom">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">Live Greener Together</span>
+      <h2 class="section-title">Eco Pet Care Tips</h2>
+      <p class="section-sub">Reduce your pet's carbon paw-print. Hover any card to reveal the eco-tip — then share it with fellow pet lovers!</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-bottom:40px;" data-aos="fade-up" data-aos-delay="100">
+      <button class="tips-tab active" data-tips="diet" id="tips-diet">🌿 Diet</button>
+      <button class="tips-tab" data-tips="energy" id="tips-energy">⚡ Energy</button>
+      <button class="tips-tab" data-tips="waste" id="tips-waste">♻️ Waste</button>
+      <button class="tips-tab" data-tips="travel" id="tips-travel">🌍 Travel</button>
+    </div>
+
+    <!-- Flip Cards Grid -->
+    <div class="row g-4" id="tips-grid" data-aos="fade-up" data-aos-delay="200">
+
+      <!-- Diet cards (shown by default) -->
+      <div class="col-md-6 col-lg-3 tips-panel tips-diet">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="flip-icon"><i class="fa-solid fa-carrot"></i></div>
+              <h4 style="font-size:17px;color:var(--white);margin-bottom:8px;">Plant-Based Meals</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Hover to learn more →</p>
+            </div>
+            <div class="flip-back">
+              <p style="font-size:13.5px;color:var(--white);line-height:1.7;margin:0;">Swapping 1 meat-based meal per week for plant-rich alternatives reduces your pet's annual carbon output by up to 25%. Look for certified organic, locally sourced options.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 tips-panel tips-diet">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="flip-icon"><i class="fa-solid fa-fish"></i></div>
+              <h4 style="font-size:17px;color:var(--white);margin-bottom:8px;">Sustainable Proteins</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Hover to learn more →</p>
+            </div>
+            <div class="flip-back">
+              <p style="font-size:13.5px;color:var(--white);line-height:1.7;margin:0;">Choose pet foods certified by the MSC (Marine Stewardship Council). Insect-based proteins produce 98% less greenhouse gas than beef equivalents while delivering full amino acid profiles.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 tips-panel tips-diet">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="flip-icon"><i class="fa-solid fa-seedling"></i></div>
+              <h4 style="font-size:17px;color:var(--white);margin-bottom:8px;">Compostable Treats</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Hover to learn more →</p>
+            </div>
+            <div class="flip-back">
+              <p style="font-size:13.5px;color:var(--white);line-height:1.7;margin:0;">Brands using compostable, plant-film pouches divert tonnes of plastic from landfill annually. Look for the "Zero Packaging" certification logo on your next pet food purchase.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 tips-panel tips-diet">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="flip-icon"><i class="fa-solid fa-bowl-food"></i></div>
+              <h4 style="font-size:17px;color:var(--white);margin-bottom:8px;">Portion Science</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Hover to learn more →</p>
+            </div>
+            <div class="flip-back">
+              <p style="font-size:13.5px;color:var(--white);line-height:1.7;margin:0;">Overfeeding is the #1 source of pet food waste. Use a digital kitchen scale for accurate portions. Reducing wasted food by 10% per meal saves ~4 kg of CO₂ equivalent annually.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Energy cards (hidden by default) -->
+      <div class="col-md-6 col-lg-3 tips-panel tips-energy d-none">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="flip-icon"><i class="fa-solid fa-solar-panel"></i></div>
+              <h4 style="font-size:17px;color:var(--white);margin-bottom:8px;">Solar Heated Beds</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Hover to learn more →</p>
+            </div>
+            <div class="flip-back">
+              <p style="font-size:13.5px;color:var(--white);line-height:1.7;margin:0;">Self-heating pet beds using phase-change materials absorb ambient daytime heat and release it overnight. No electricity required — save up to 200 kWh per year on pet heating costs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 tips-panel tips-energy d-none">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="flip-icon"><i class="fa-solid fa-lightbulb"></i></div>
+              <h4 style="font-size:17px;color:var(--white);margin-bottom:8px;">LED Aquarium Kits</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Hover to learn more →</p>
+            </div>
+            <div class="flip-back">
+              <p style="font-size:13.5px;color:var(--white);line-height:1.7;margin:0;">Switching a standard aquarium halogen lamp for a full-spectrum LED unit uses 85% less energy and lasts 10× longer. Full-cycle cost savings can reach $120 over 5 years.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 tips-panel tips-energy d-none">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="flip-icon"><i class="fa-solid fa-plug-circle-bolt"></i></div>
+              <h4 style="font-size:17px;color:var(--white);margin-bottom:8px;">Smart Feeder Timers</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Hover to learn more →</p>
+            </div>
+            <div class="flip-back">
+              <p style="font-size:13.5px;color:var(--white);line-height:1.7;margin:0;">Automated feeders with low-power sleep modes draw &lt;0.5W during idle state. Pair with a smart plug to schedule feeding windows and eliminate standby energy draw entirely.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 tips-panel tips-energy d-none">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="flip-icon"><i class="fa-solid fa-temperature-arrow-down"></i></div>
+              <h4 style="font-size:17px;color:var(--white);margin-bottom:8px;">Insulated Kennel Wraps</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Hover to learn more →</p>
+            </div>
+            <div class="flip-back">
+              <p style="font-size:13.5px;color:var(--white);line-height:1.7;margin:0;">Recycled foil kennel insulator wraps reduce heating demand in outdoor pens by 35% in winter. Crafted from reclaimed bubble-foil factory offcuts — zero primary material extraction.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Waste cards (hidden by default) -->
+      <div class="col-md-6 col-lg-3 tips-panel tips-waste d-none">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="flip-icon"><i class="fa-solid fa-recycle"></i></div>
+              <h4 style="font-size:17px;color:var(--white);margin-bottom:8px;">Biodegradable Bags</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Hover to learn more →</p>
+            </div>
+            <div class="flip-back">
+              <p style="font-size:13.5px;color:var(--white);line-height:1.7;margin:0;">Standard plastic waste bags take 500 years to decompose. ASTM D6400-certified corn-starch bags break down in active compost in just 90 days — available in bulk at 40% cost savings.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 tips-panel tips-waste d-none">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="flip-icon"><i class="fa-solid fa-leaf"></i></div>
+              <h4 style="font-size:17px;color:var(--white);margin-bottom:8px;">Composting Waste</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Hover to learn more →</p>
+            </div>
+            <div class="flip-back">
+              <p style="font-size:13.5px;color:var(--white);line-height:1.7;margin:0;">Pet waste composters convert organic waste into garden-safe soil amendment in 4–6 weeks. Unlike landfill disposal, this prevents methane outgassing — one of the most potent greenhouse gases.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 tips-panel tips-waste d-none">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="flip-icon"><i class="fa-solid fa-box-archive"></i></div>
+              <h4 style="font-size:17px;color:var(--white);margin-bottom:8px;">Toy Swap Programs</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Hover to learn more →</p>
+            </div>
+            <div class="flip-back">
+              <p style="font-size:13.5px;color:var(--white);line-height:1.7;margin:0;">Local pet toy libraries and swap groups extend product lifespans by 300%. When toys truly reach end-of-life, our shelter recycling programme accepts them for safe material recovery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 tips-panel tips-waste d-none">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="flip-icon"><i class="fa-solid fa-broom"></i></div>
+              <h4 style="font-size:17px;color:var(--white);margin-bottom:8px;">Natural Cleaning</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Hover to learn more →</p>
+            </div>
+            <div class="flip-back">
+              <p style="font-size:13.5px;color:var(--white);line-height:1.7;margin:0;">Conventional pet disinfectants contain quaternary ammonium compounds harmful to aquatic life. A white vinegar + essential oil mix is equally bactericidal for surfaces and fully biodegrades within 24 hours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Travel cards (hidden by default) -->
+      <div class="col-md-6 col-lg-3 tips-panel tips-travel d-none">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="flip-icon"><i class="fa-solid fa-bicycle"></i></div>
+              <h4 style="font-size:17px;color:var(--white);margin-bottom:8px;">Cycle Carrier Baskets</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Hover to learn more →</p>
+            </div>
+            <div class="flip-back">
+              <p style="font-size:13.5px;color:var(--white);line-height:1.7;margin:0;">For small dogs and cats, airline-certified bicycle carrier baskets enable zero-emission micro-trips to the vet, park, or groomer. Replace 4 car trips per month and save 12 kg CO₂ per year.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 tips-panel tips-travel d-none">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="flip-icon"><i class="fa-solid fa-train"></i></div>
+              <h4 style="font-size:17px;color:var(--white);margin-bottom:8px;">Pet-Friendly Rail</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Hover to learn more →</p>
+            </div>
+            <div class="flip-back">
+              <p style="font-size:13.5px;color:var(--white);line-height:1.7;margin:0;">Taking the train with your pet instead of driving produces 6× less CO₂ per km. Many regional rail providers allow cats and small dogs in soft carriers at no extra cost during off-peak hours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 tips-panel tips-travel d-none">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="flip-icon"><i class="fa-solid fa-house-chimney-user"></i></div>
+              <h4 style="font-size:17px;color:var(--white);margin-bottom:8px;">Eco Pet-Sitting</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Hover to learn more →</p>
+            </div>
+            <div class="flip-back">
+              <p style="font-size:13.5px;color:var(--white);line-height:1.7;margin:0;">Boarding kennels account for a significant carbon footprint from HVAC, lighting, and laundry systems. Green-certified in-home pet sitters reduce energy overhead by 70% compared to a 5-day kennel stay.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 tips-panel tips-travel d-none">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="flip-icon"><i class="fa-solid fa-car-side"></i></div>
+              <h4 style="font-size:17px;color:var(--white);margin-bottom:8px;">EV Pet Transport</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0;">Hover to learn more →</p>
+            </div>
+            <div class="flip-back">
+              <p style="font-size:13.5px;color:var(--white);line-height:1.7;margin:0;">Electric vehicle pet transport services now operate in most cities. When paired with renewable-charged EV fleets, each vet visit emits zero tailpipe emissions vs. an average 2.1 kg CO₂ per conventional taxi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /row -->
+  </div>
+</section>
+
+<!-- ══ ADOPTION SUCCESS STORIES ════════════════════════ -->
+<section class="section" id="success-stories" style="background: rgba(7,7,10,0.97);">
+  <div class="container-custom">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow">Real Lives Changed</span>
+      <h2 class="section-title">Adoption Success Stories</h2>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px;" data-aos="fade-up" data-aos-delay="80">
+      <p style="font-size:15px; color:var(--muted); max-width:500px; margin:0;">Every rescue is a new chapter. Here are some of the families who found their forever companions through EcoPaw.</p>
+      <div class="story-scroll-btns" style="display:flex; gap:10px;">
+        <button id="story-prev" aria-label="Previous"><i class="fa-solid fa-arrow-left"></i></button>
+        <button id="story-next" aria-label="Next"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <div class="story-track" id="story-track" data-aos="fade-up" data-aos-delay="160">
+
+      <div class="story-card">
+        <div class="story-shimmer"></div>
+        <div class="story-avatar"><i class="fa-solid fa-dog"></i></div>
+        <p style="font-size:13.5px; color:var(--muted); line-height:1.7; margin-bottom:20px;">"Mango came to us skinny and scared, but within two weeks he was zooming around the garden. EcoPaw's matching system was incredibly precise — they knew our family perfectly."</p>
+        <div style="display:flex; align-items:center; gap:12px; border-top:1px solid var(--glass-border); padding-top:16px;">
+          <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3d6b52,#2a4d3a);display:grid;place-items:center;color:var(--white);font-size:14px;font-weight:700;">SR</div>
+          <div>
+            <strong style="font-size:14px;color:var(--white);display:block;">Sarah R.</strong>
+            <span style="font-size:12px;color:var(--muted);">Austin, TX · Adopted Mango 🐕</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-shimmer"></div>
+        <div class="story-avatar"><i class="fa-solid fa-cat"></i></div>
+        <p style="font-size:13.5px; color:var(--muted); line-height:1.7; margin-bottom:20px;">"Luna arrived via the Northeast shelter network. She was fostered for 6 weeks before we met — and she was so calm and socialised. The eco-hemp bedding notes on her profile won us over immediately."</p>
+        <div style="display:flex; align-items:center; gap:12px; border-top:1px solid var(--glass-border); padding-top:16px;">
+          <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3d6b52,#2a4d3a);display:grid;place-items:center;color:var(--white);font-size:14px;font-weight:700;">JK</div>
+          <div>
+            <strong style="font-size:14px;color:var(--white);display:block;">James &amp; Karen</strong>
+            <span style="font-size:12px;color:var(--muted);">Portland, OR · Adopted Luna 🐱</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-shimmer"></div>
+        <div class="story-avatar"><i class="fa-solid fa-paw"></i></div>
+        <p style="font-size:13.5px; color:var(--muted); line-height:1.7; margin-bottom:20px;">"We adopted two rabbits — Fern and Hazel — from the Rockies hub. The solar-powered shelter report we received during our application made us trust EcoPaw completely."</p>
+        <div style="display:flex; align-items:center; gap:12px; border-top:1px solid var(--glass-border); padding-top:16px;">
+          <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3d6b52,#2a4d3a);display:grid;place-items:center;color:var(--white);font-size:14px;font-weight:700;">DT</div>
+          <div>
+            <strong style="font-size:14px;color:var(--white);display:block;">Diana T.</strong>
+            <span style="font-size:12px;color:var(--muted);">Denver, CO · Adopted Fern &amp; Hazel 🐇</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-shimmer"></div>
+        <div class="story-avatar"><i class="fa-solid fa-dog"></i></div>
+        <p style="font-size:13.5px; color:var(--muted); line-height:1.7; margin-bottom:20px;">"Biscuit was listed as needing a high-energy home. The Eco-Match quiz flagged us as the perfect fit on our first try. He now runs 5 miles with me every morning. Life-changing."</p>
+        <div style="display:flex; align-items:center; gap:12px; border-top:1px solid var(--glass-border); padding-top:16px;">
+          <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3d6b52,#2a4d3a);display:grid;place-items:center;color:var(--white);font-size:14px;font-weight:700;">MP</div>
+          <div>
+            <strong style="font-size:14px;color:var(--white);display:block;">Marcus P.</strong>
+            <span style="font-size:12px;color:var(--muted);">Chicago, IL · Adopted Biscuit 🐕</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-shimmer"></div>
+        <div class="story-avatar"><i class="fa-solid fa-cat"></i></div>
+        <p style="font-size:13.5px; color:var(--muted); line-height:1.7; margin-bottom:20px;">"I was a first-time pet owner and honestly nervous. The 30-day safety trial and free vet-line access gave me so much confidence. Pepper is now my best companion and indoor jungle guardian."</p>
+        <div style="display:flex; align-items:center; gap:12px; border-top:1px solid var(--glass-border); padding-top:16px;">
+          <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3d6b52,#2a4d3a);display:grid;place-items:center;color:var(--white);font-size:14px;font-weight:700;">AL</div>
+          <div>
+            <strong style="font-size:14px;color:var(--white);display:block;">Aisha L.</strong>
+            <span style="font-size:12px;color:var(--muted);">New York, NY · Adopted Pepper 🐱</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /story-track -->
+  </div>
+</section>
+
+<!-- ══ RESCUE EMERGENCY HOTLINE ═════════════════════════ -->
+<section class="section section-tight" id="hotline" style="background: linear-gradient(135deg, rgba(40,8,8,0.95) 0%, rgba(7,7,10,0.98) 60%);">
+  <div class="container-custom">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-7" data-aos="fade-right">
+        <div class="glass" style="padding: 48px; border-color: rgba(220,80,80,0.3); position: relative; overflow: hidden;">
+          <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #ff6b6b, transparent);"></div>
+          <div style="display: flex; align-items: center; gap: 24px; margin-bottom: 28px;">
+            <div class="hotline-icon"><i class="fa-solid fa-phone-volume"></i></div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                <div class="urgency-dot"></div>
+                <span style="font-size:12px;color:#ff6b6b;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;">Live 24/7 Line — Always Active</span>
+              </div>
+              <h2 style="font-size: clamp(22px,3vw,32px); color: var(--white); margin: 0; font-weight: 800; line-height: 1.2;">Found a Stray or<br>Injured Animal?</h2>
+            </div>
+          </div>
+          <p style="font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:32px;">Don't wait — every hour matters. Our emergency rescue coordinators are standing by around the clock. Report any abandoned, injured, or at-risk animal in your area and we'll dispatch the nearest certified rescue team immediately.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+            <a href="contact.html" class="btn-glow" style="background: linear-gradient(135deg, #e05555, #c0392b); border-color: #e05555; box-shadow: 0 0 20px rgba(220,80,80,0.4);">
+              <i class="fa-solid fa-phone"></i> Call Emergency Line
+            </a>
+            <a href="contact.html" class="btn-glass"><i class="fa-solid fa-location-dot"></i> Report via Map</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5" data-aos="fade-left">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="hotline-stat">
+              <strong style="font-size:28px;color:#ff6b6b;font-family:var(--ff-mono);display:block;margin-bottom:4px;">&lt; 45<span style="font-size:16px;">min</span></strong>
+              <span style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;font-weight:600;">Avg. Response Time</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="hotline-stat">
+              <strong style="font-size:28px;color:var(--white);font-family:var(--ff-mono);display:block;margin-bottom:4px;">24/7</strong>
+              <span style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;font-weight:600;">Active Coverage</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="hotline-stat">
+              <strong style="font-size:28px;color:var(--accent-light);font-family:var(--ff-mono);display:block;margin-bottom:4px;">98%</strong>
+              <span style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;font-weight:600;">Survival Rate</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="hotline-stat">
+              <strong style="font-size:28px;color:var(--white);font-family:var(--ff-mono);display:block;margin-bottom:4px;">340+</strong>
+              <span style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;font-weight:600;">Active Responders</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MONTHLY ECO CHALLENGE ════════════════════════════ -->
+<section class="section" id="eco-challenge" style="background: rgba(7,7,10,0.97);">
+  <div class="bg-blob" style="width:380px;height:380px;background:var(--primary);top:50%;right:-100px;opacity:0.15;"></div>
+  <div class="container-custom">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">June 2026 Challenge</span>
+      <h2 class="section-title">Monthly Eco Challenge</h2>
+      <p class="section-sub">Join thousands of pet families taking part in our monthly sustainability challenges. Every completed challenge earns points toward a real shelter donation in your name.</p>
+    </div>
+
+    <div class="row g-4" data-aos="fade-up" data-aos-delay="100">
+
+      <div class="col-md-6 col-lg-3">
+        <div class="challenge-card">
+          <svg viewBox="0 0 200 200" width="120" height="120" style="margin: 0 auto 16px;">
+            <circle class="ring-bg" cx="100" cy="100" r="90"/>
+            <circle class="ring-fg challenge-ring" cx="100" cy="100" r="90"
+              stroke="var(--accent-light)"
+              stroke-dasharray="565"
+              stroke-dashoffset="113"
+              data-target="113" />
+          </svg>
+          <div style="position:absolute;top:28px;left:0;right:0;text-align:center;">
+            <strong style="font-size:22px;color:var(--white);font-family:var(--ff-mono);">80%</strong>
+          </div>
+          <h4 style="font-size:16px;color:var(--white);margin-bottom:8px;">Plastic-Free Week</h4>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">7 days using zero single-use plastic pet products. 6,240 families already completed.</p>
+          <span style="font-size:12px;color:var(--accent-light);font-weight:700;text-transform:uppercase;letter-spacing:0.07em;">4 days remaining</span>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="challenge-card">
+          <svg viewBox="0 0 200 200" width="120" height="120" style="margin: 0 auto 16px;">
+            <circle class="ring-bg" cx="100" cy="100" r="90"/>
+            <circle class="ring-fg challenge-ring" cx="100" cy="100" r="90"
+              stroke="#f9a825"
+              stroke-dasharray="565"
+              stroke-dashoffset="283"
+              data-target="283" />
+          </svg>
+          <div style="position:absolute;top:28px;left:0;right:0;text-align:center;">
+            <strong style="font-size:22px;color:var(--white);font-family:var(--ff-mono);">50%</strong>
+          </div>
+          <h4 style="font-size:16px;color:var(--white);margin-bottom:8px;">Local Food Fortnight</h4>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Source your pet's food from farms within 100 miles for 14 days. 3,890 joining in.</p>
+          <span style="font-size:12px;color:#f9a825;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;">Halfway there!</span>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="challenge-card">
+          <svg viewBox="0 0 200 200" width="120" height="120" style="margin: 0 auto 16px;">
+            <circle class="ring-bg" cx="100" cy="100" r="90"/>
+            <circle class="ring-fg challenge-ring" cx="100" cy="100" r="90"
+              stroke="#64b5f6"
+              stroke-dasharray="565"
+              stroke-dashoffset="452"
+              data-target="452" />
+          </svg>
+          <div style="position:absolute;top:28px;left:0;right:0;text-align:center;">
+            <strong style="font-size:22px;color:var(--white);font-family:var(--ff-mono);">20%</strong>
+          </div>
+          <h4 style="font-size:16px;color:var(--white);margin-bottom:8px;">Water Paw Print</h4>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Cut pet washing water use by 30% using greywater reuse this month. Join 1,600 families.</p>
+          <span style="font-size:12px;color:#64b5f6;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;">Just getting started</span>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="challenge-card">
+          <svg viewBox="0 0 200 200" width="120" height="120" style="margin: 0 auto 16px;">
+            <circle class="ring-bg" cx="100" cy="100" r="90"/>
+            <circle class="ring-fg challenge-ring" cx="100" cy="100" r="90"
+              stroke="#a5d6a7"
+              stroke-dasharray="565"
+              stroke-dashoffset="28"
+              data-target="28" />
+          </svg>
+          <div style="position:absolute;top:28px;left:0;right:0;text-align:center;">
+            <strong style="font-size:22px;color:var(--white);font-family:var(--ff-mono);">95%</strong>
+          </div>
+          <h4 style="font-size:16px;color:var(--white);margin-bottom:8px;">Zero-Waste Grooming</h4>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Use only shampoo bars, bamboo brushes, and compostable towels. 9,700 completions!</p>
+          <span style="font-size:12px;color:#a5d6a7;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;">Nearly complete 🎉</span>
+        </div>
+      </div>
+
+    </div><!-- /row -->
+
+    <div style="text-align:center; margin-top:48px;" data-aos="fade-up" data-aos-delay="200">
+      <a href="contact.html" class="btn-glow"><i class="fa-solid fa-trophy"></i> Join This Month's Challenge</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container-custom">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <img src="logo1.webp" alt="" style="height: 44px; width: auto;">
+        </a>
+        <p>Rescue. Rehome. Regenerate. A transparent network of shelters, fosters, and clinics working toward zero healthy animals waiting past 90 days.</p>
+      </div>
+      <div class="footer-col"><h5>Explore</h5><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="pets.html">Featured Pets</a></li></ul></div>
+      <div class="footer-col"><h5>Support</h5><ul><li><a href="donate.html">Donate</a></li><li><a href="services.html#volunteer">Volunteer</a></li><li><a href="blog.html">FAQ</a></li></ul></div>
+      <div class="footer-col">
+        <h5>Stay in the loop</h5>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:0;">One email a month — new pets, shelter openings, no spam.</p>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" placeholder="you@example.com" required aria-label="Email for newsletter">
+          <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 StacklyPaw. All rights reserved.</span>
+      <div class="legal-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Shelter Network</a></div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="js/app.js"></script>
+<script>
+// ── HERO PARTICLES ───────────────────────────────────────
+const particlesEl = document.getElementById('particles');
+const particleData = [
+  { size:3, x:'5%',  delay:'0s',   dur:'9s',  drift:'20px',  color:'rgba(51,201,166,0.8)' },
+  { size:2, x:'14%', delay:'2.4s', dur:'12s', drift:'-12px', color:'rgba(10,150,120,0.6)'  },
+  { size:4, x:'22%', delay:'0.8s', dur:'10s', drift:'28px',  color:'rgba(51,201,166,0.7)' },
+  { size:2, x:'35%', delay:'3.5s', dur:'14s', drift:'-20px', color:'rgba(255,255,255,0.3)' },
+  { size:5, x:'48%', delay:'1.2s', dur:'8s',  drift:'18px',  color:'rgba(10,150,120,0.5)'  },
+  { size:3, x:'58%', delay:'4.0s', dur:'11s', drift:'-25px', color:'rgba(51,201,166,0.6)' },
+  { size:2, x:'70%', delay:'0.5s', dur:'13s', drift:'15px',  color:'rgba(255,255,255,0.25)'},
+  { size:4, x:'80%', delay:'2.8s', dur:'9s',  drift:'-18px', color:'rgba(10,150,120,0.7)'  },
+  { size:3, x:'90%', delay:'1.6s', dur:'10s', drift:'22px',  color:'rgba(51,201,166,0.5)' },
+  { size:2, x:'96%', delay:'3.2s', dur:'12s', drift:'-10px', color:'rgba(255,255,255,0.2)' },
+];
+if (particlesEl) {
+  particleData.forEach(p => {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    el.style.cssText = `width:${p.size}px;height:${p.size}px;left:${p.x};bottom:-${p.size}px;background:${p.color};--dur:${p.dur};--delay:${p.delay};--drift:${p.drift};animation-delay:${p.delay};animation-duration:${p.dur};`;
+    particlesEl.appendChild(el);
+  });
+}
+
+// ── HERO CARD ENTRANCE ANIMATION ─────────────────────────
+// Add staggered entrance animation for floating hero cards
+document.querySelectorAll('.hero-visual-side .hero-card-float').forEach((card, i) => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateX(40px)';
+  card.style.transition = `opacity 0.7s ease, transform 0.7s cubic-bezier(0.22,1,0.36,1)`;
+  setTimeout(() => {
+    card.style.opacity = '1';
+    card.style.transform = 'translateX(0)';
+  }, 600 + i * 200);
+});
+
+
+
+// ────────────────────────────────────────────────────────
+// INTERACTIVE ECO-MATCH QUIZ LOGIC
+// ────────────────────────────────────────────────────────
+let quizAnswers = { space: '', activity: '', household: '' };
+
+document.querySelectorAll('.quiz-opt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const qNum = parseInt(btn.dataset.q);
+    const value = btn.dataset.val;
+
+    if (qNum === 1) {
+      quizAnswers.space = value;
+      transitionQuizStep('step-1', 'step-2');
+    } else if (qNum === 2) {
+      quizAnswers.activity = value;
+      transitionQuizStep('step-2', 'step-3');
+    } else if (qNum === 3) {
+      quizAnswers.household = value;
+      calculateQuizResult();
+    }
+  });
+});
+
+function transitionQuizStep(fromId, toId) {
+  const fromEl = document.getElementById(fromId);
+  const toEl = document.getElementById(toId);
+  
+  fromEl.style.opacity = 0;
+  fromEl.style.transition = 'opacity 0.25s ease';
+  
+  setTimeout(() => {
+    fromEl.classList.add('d-none');
+    toEl.classList.remove('d-none');
+    toEl.style.opacity = 0;
+    toEl.style.transition = 'opacity 0.25s ease';
+    
+    // Force reflow
+    toEl.offsetHeight;
+    toEl.style.opacity = 1;
+  }, 250);
+}
+
+function calculateQuizResult() {
+  const resultEl = document.getElementById('quiz-result');
+  const resIcon = document.getElementById('res-icon');
+  const resTitle = document.getElementById('res-title');
+  const resDesc = document.getElementById('res-desc');
+  
+  let petType = '';
+  let icon = 'fa-paw';
+  let title = '';
+  let desc = '';
+
+  if (quizAnswers.space === 'apartment' || quizAnswers.activity === 'relaxed') {
+    icon = 'fa-cat';
+    title = 'A Calm Feline Companion';
+    desc = 'Based on your cozy space and relaxed routine, an independent cat is a perfect fit. They love indoor lounging, adapt well to studios, and offer quiet companionship.';
+  } else if (quizAnswers.activity === 'active' || quizAnswers.space === 'rural') {
+    icon = 'fa-dog';
+    title = 'An Active Canine Friend';
+    desc = 'With your active outdoor style or open yard space, a dog is the perfect exercise partner. They thrive on play, hiking adventures, and spacious environments.';
+  } else {
+    icon = 'fa-dove';
+    title = 'A Small Organic Companion';
+    desc = 'Rabbits, birds, or guinea pigs are great fits. They bring gentleness to your home, require minimum indoor square footage, and have low eco-footprints.';
+  }
+
+  resIcon.className = `fa-solid ${icon}`;
+  resTitle.textContent = title;
+  resDesc.textContent = desc;
+
+  transitionQuizStep('step-3', 'quiz-result');
+}
+
+window.resetQuiz = function() {
+  quizAnswers = { space: '', activity: '', household: '' };
+  const steps = ['step-2', 'step-3', 'quiz-result'];
+  steps.forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.add('d-none');
+  });
+  
+  const step1 = document.getElementById('step-1');
+  step1.classList.remove('d-none');
+  step1.style.opacity = 1;
+};
+
+// ────────────────────────────────────────────────────────
+// INTERACTIVE RESCUE HUB MAP LOGIC
+// ────────────────────────────────────────────────────────
+const hubData = {
+  southwest: {
+    name: 'Southwest Hub (Austin HQ)',
+    desc: 'Spanning Texas, New Mexico, and Arizona, our founding region excels in high-efficiency solar grid integration and houses our primary organic bedding distribution depot.',
+    shelters: '58',
+    solar: '480 kW',
+    fosters: '1,240',
+    rescued: '6,850+'
+  },
+  rockies: {
+    name: 'Rocky Mountain Hub',
+    desc: 'Covering Colorado, Utah, and Idaho. Focuses on emergency cold-weather winter rescues and distributes eco-friendly hemp shelters across mountainous terrain.',
+    shelters: '34',
+    solar: '220 kW',
+    fosters: '860',
+    rescued: '2,420+'
+  },
+  northeast: {
+    name: 'Northeast Sanctuary Hub',
+    desc: 'Serving New York, Massachusetts, and Maine. Promotes smart urban foster grids and community education workshops in high-density areas.',
+    shelters: '42',
+    solar: '180 kW',
+    fosters: '910',
+    rescued: '3,100+'
+  },
+  midwest: {
+    name: 'Great Lakes/Midwest Hub',
+    desc: 'Spanning Illinois, Ohio, and Michigan. Features advanced stormwater harvesting systems for kennel washing and maintains local woodland sanctuaries.',
+    shelters: '31',
+    solar: '160 kW',
+    fosters: '680',
+    rescued: '2,150+'
+  }
+};
+
+document.querySelectorAll('.map-hub-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.map-hub-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const hubKey = btn.dataset.hub;
+    const data = hubData[hubKey];
+    
+    const container = document.getElementById('hub-name').parentElement;
+    container.style.opacity = 0;
+    container.style.transition = 'opacity 0.2s ease';
+    
+    setTimeout(() => {
+      document.getElementById('hub-name').textContent = data.name;
+      document.getElementById('hub-desc').textContent = data.desc;
+      document.getElementById('hub-shelters').textContent = data.shelters;
+      document.getElementById('hub-solar').textContent = data.solar;
+      document.getElementById('hub-fosters').textContent = data.fosters;
+      document.getElementById('hub-rescued').textContent = data.rescued;
+      
+      container.style.opacity = 1;
+    }, 200);
+  });
+});
+
+// ────────────────────────────────────────────────────────
+// INTERACTIVE SANCTUARY BLUEPRINT TOUR LOGIC
+// ────────────────────────────────────────────────────────
+document.querySelectorAll('.blueprint-hotspot').forEach(spot => {
+  spot.addEventListener('click', () => {
+    // Toggle active hotspot
+    document.querySelectorAll('.blueprint-hotspot').forEach(s => s.classList.remove('active'));
+    spot.classList.add('active');
+
+    const targetKey = spot.dataset.spot;
+
+    // Swap detail cards
+    document.querySelectorAll('.tour-card').forEach(card => {
+      card.style.opacity = 0;
+      card.classList.add('d-none');
+    });
+
+    const activeCard = document.getElementById(`tour-detail-${targetKey}`);
+    activeCard.classList.remove('d-none');
+
+    // Force reflow
+    activeCard.offsetHeight;
+    activeCard.style.opacity = 1;
+    activeCard.style.transition = 'opacity 0.35s ease';
+  });
+});
+
+
+// ────────────────────────────────────────────────────────
+// ECO-BRICK CALCULATOR LOGIC
+// ────────────────────────────────────────────────────────
+const slider = document.getElementById('brick-slider');
+const countText = document.getElementById('slider-count');
+const costText = document.getElementById('brick-cost');
+const areaText = document.getElementById('brick-area');
+const capacityText = document.getElementById('brick-capacity');
+
+if (slider) {
+  slider.addEventListener('input', (e) => {
+    const value = parseInt(e.target.value);
+    const cost = (value * 0.50).toFixed(2);
+    const area = (value * 0.12).toFixed(1);
+    
+    let capacity = 'Sponsors 1 Play Area Tile';
+    if (value >= 450) {
+      capacity = 'Builds a Sustainable Community Pen';
+    } else if (value >= 300) {
+      capacity = 'Builds 1 Solar-Powered Kennel';
+    } else if (value >= 150) {
+      capacity = 'Sponsors 1 Full Puppy Run';
+    } else if (value >= 50) {
+      capacity = 'Sponsors 1 Dog Pen Wall';
+    }
+    
+    countText.textContent = `${value} Bricks`;
+    costText.textContent = `$${cost}`;
+    areaText.textContent = `${area} sq. ft.`;
+    capacityText.textContent = capacity;
+  });
+}
+
+// ────────────────────────────────────────────────────────
+// SUSTAINABLE RESCUE LIFECYCLE LOGIC
+// ────────────────────────────────────────────────────────
+const progressLine = document.getElementById('lifecycle-progress');
+const stepNodes = document.querySelectorAll('.step-node');
+
+stepNodes.forEach(node => {
+  node.addEventListener('click', () => {
+    const step = parseInt(node.dataset.step);
+    
+    // Toggle active classes on nodes
+    stepNodes.forEach(n => n.classList.remove('active'));
+    node.classList.add('active');
+
+    // Move progress bar width (Step 1 = 0%, Step 4 = 100%)
+    const pct = ((step - 1) / 3) * 100;
+    progressLine.style.width = `${pct}%`;
+
+    // Swap content cards
+    document.querySelectorAll('.lifecycle-card').forEach(card => {
+      card.style.opacity = 0;
+      card.classList.add('d-none');
+    });
+
+    const activeCard = document.getElementById(`lc-step-${step}`);
+    activeCard.classList.remove('d-none');
+    
+    // Force reflow
+    activeCard.offsetHeight;
+    activeCard.style.opacity = 1;
+    activeCard.style.transition = 'opacity 0.35s ease';
+  });
+});
+
+// ────────────────────────────────────────────────────────
+// VOLUNTEER ROLE MATCHER LOGIC
+// ────────────────────────────────────────────────────────
+const skillBadges = document.querySelectorAll('.skill-badge');
+const matchBtn = document.getElementById('match-skills-btn');
+const matcherResult = document.getElementById('matcher-result');
+const roleTitle = document.getElementById('role-title');
+const roleDesc = document.getElementById('role-desc');
+
+skillBadges.forEach(badge => {
+  badge.addEventListener('click', () => {
+    badge.classList.toggle('active');
+  });
+});
+
+if (matchBtn) {
+  matchBtn.addEventListener('click', () => {
+    const activeSkills = Array.from(skillBadges)
+      .filter(b => b.classList.contains('active'))
+      .map(b => b.dataset.skill);
+
+    let title = 'General Sanctuary Supporter';
+    let desc = 'Join our general volunteer rosters! We will keep you updated on upcoming local events, general clean-ups, and support roles across our sanctuary network.';
+
+    // Matching prioritization
+    if (activeSkills.includes('animals')) {
+      title = 'Sanctuary Caretaker';
+      desc = 'You will work directly with shelter leads to feed, walk, and socialize rescued animals in our solar-powered pen wings.';
+    } else if (activeSkills.includes('driving')) {
+      title = 'Rescue Shuttle Operator';
+      desc = 'Help us transport animals from high-risk environments and clinics directly to welcoming foster network drop-off points.';
+    } else if (activeSkills.includes('media')) {
+      title = 'Adoption Media Photographer';
+      desc = 'Use your visual skills to capture beautiful, high-quality photos and videos of adoptable pets for their digital profiles.';
+    } else if (activeSkills.includes('tech')) {
+      title = 'Digital Network Advocate';
+      desc = 'Assist from home! Write adoption descriptions, update regional map metrics, or manage donor listings in our openledger database.';
+    } else if (activeSkills.includes('events')) {
+      title = 'Green Event Coordinator';
+      desc = 'Help organize pop-up adoption matches, educational solar tours, or compostable bedding workshops in your community.';
+    }
+
+    // Set text and slide/fade in the result block
+    roleTitle.textContent = title;
+    roleDesc.textContent = desc;
+
+    matcherResult.style.opacity = 0;
+    matcherResult.classList.remove('d-none');
+    matcherResult.style.transition = 'opacity 0.4s ease';
+
+    // Force reflow
+    matcherResult.offsetHeight;
+    matcherResult.style.opacity = 1;
+    
+    // Smooth scroll down to result card
+    matcherResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+}
+
+// ────────────────────────────────────────────────────────
+// ECO CARE TIPS — TAB SWITCHER
+// ────────────────────────────────────────────────────────
+document.querySelectorAll('.tips-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const category = tab.dataset.tips;
+
+    // Activate this tab
+    document.querySelectorAll('.tips-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+
+    // Show matching panels, hide all others
+    document.querySelectorAll('.tips-panel').forEach(panel => {
+      if (panel.classList.contains('tips-' + category)) {
+        panel.classList.remove('d-none');
+      } else {
+        panel.classList.add('d-none');
+      }
+    });
+  });
+});
+
+// ────────────────────────────────────────────────────────
+// SUCCESS STORIES — SCROLL BUTTONS
+// ────────────────────────────────────────────────────────
+const storyTrack = document.getElementById('story-track');
+const storyPrev = document.getElementById('story-prev');
+const storyNext = document.getElementById('story-next');
+
+if (storyTrack && storyNext) {
+  storyNext.addEventListener('click', () => {
+    storyTrack.scrollBy({ left: 348, behavior: 'smooth' });
+  });
+  storyPrev.addEventListener('click', () => {
+    storyTrack.scrollBy({ left: -348, behavior: 'smooth' });
+  });
+}
+
+// ────────────────────────────────────────────────────────
+// ECO CHALLENGE — ANIMATE RINGS ON SCROLL INTO VIEW
+// ────────────────────────────────────────────────────────
+const ringObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const ring = entry.target;
+      const targetOffset = parseFloat(ring.dataset.target || 565);
+      // Animate from full (565 = hidden) to target offset
+      ring.style.strokeDashoffset = 565;
+      requestAnimationFrame(() => {
+        ring.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(0.4,0,0.2,1)';
+        ring.style.strokeDashoffset = targetOffset;
+      });
+      ringObserver.unobserve(ring);
+    }
+  });
+}, { threshold: 0.4 });
+
+document.querySelectorAll('.ring-fg').forEach(ring => {
+  // Start hidden (full offset) so animation triggers on scroll
+  ring.style.strokeDashoffset = 565;
+  ringObserver.observe(ring);
+});
+
+// ── ADOPT FILTER BUTTONS ─────────────────────────────────
+const filterBtns = document.querySelectorAll('.adopt-filter-btn');
+const adoptCards = document.querySelectorAll('.adopt-card');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    // Update active state
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const filter = btn.dataset.filter;
+
+    adoptCards.forEach(card => {
+      const pet = card.dataset.pet;
+      const show = filter === 'all' || pet === filter;
+
+      if (show) {
+        card.style.display = '';
+        // Slight entrance animation
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(16px)';
+        requestAnimationFrame(() => {
+          card.style.transition = 'opacity 0.4s ease, transform 0.4s cubic-bezier(0.22,1,0.36,1)';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        });
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
+// ── FAVOURITE HEART TOGGLE ───────────────────────────────
+document.querySelectorAll('.adopt-fav').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    btn.classList.toggle('liked');
+    const icon = btn.querySelector('i');
+    if (btn.classList.contains('liked')) {
+      icon.classList.replace('fa-regular', 'fa-solid');
+      // Pop animation
+      btn.style.transform = 'scale(1.3)';
+      setTimeout(() => { btn.style.transform = ''; }, 250);
+    } else {
+      icon.classList.replace('fa-solid', 'fa-regular');
+    }
+  });
+});
+</script>
+</body>
+</html>

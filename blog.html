@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StacklyPaw — Blog &amp; FAQ</title>
+<meta name="description" content="Answers to common questions about adoption fees, timelines, donations, fostering and more. Plus updates from the EcoPaw network.">
+<link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<style>
+.page-hero {
+  padding: 160px 0 80px;
+  background: radial-gradient(ellipse at 30% 50%, #1a3a25 0%, #07070A 65%);
+  position: relative;
+}
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 80px;
+}
+.blog-card {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.blog-card .blog-tag {
+  font-family: var(--ff-mono);
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+}
+.blog-card h3 {
+  font-size: 18px;
+  line-height: 1.3;
+}
+.blog-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+.blog-card .blog-meta { font-size: 12.5px; color: var(--muted); margin-top: auto; padding-top: 8px; border-top: 1px solid var(--glass-border); }
+@media (max-width: 991px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .blog-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="page-loader" aria-hidden="true"><div class="loader-mark"></div></div>
+<div class="noise-overlay"></div>
+
+<header class="nav-wrap">
+  <nav class="navbar-glass">
+     <a href="index.html" class="brand">
+          <img src="logo1.webp" alt="" style="height: 44px; width: auto;">
+        </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="pets.html">Pets</a></li>
+      <li><a href="blog.html" class="active">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="donate.html" class="btn-glow d-none d-md-inline-flex">Donate</a>
+      <button class="nav-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-nav glass" style="position:fixed;top:78px;right:20px;left:20px;z-index:999;padding:18px;border-radius:18px;display:none;flex-direction:column;gap:6px;">
+  <a href="index.html" style="padding:12px 6px;">Home</a>
+  <a href="about.html" style="padding:12px 6px;">About</a>
+  <a href="services.html" style="padding:12px 6px;">Services</a>
+  <a href="pets.html" style="padding:12px 6px;">Pets</a>
+  <a href="blog.html" style="padding:12px 6px;">Blog</a>
+  <a href="contact.html" style="padding:12px 6px;">Contact</a>
+  <a href="donate.html" class="btn-glow" style="justify-content:center;margin-top:6px;">Donate</a>
+</div>
+
+<main>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container-custom">
+    <div data-aos="fade-up" style="max-width:640px;">
+      <span class="eyebrow">Blog &amp; FAQ</span>
+      <h1 class="section-title" style="font-size:clamp(36px,5vw,64px);">Stories, guides &amp;<br>plain answers.</h1>
+      <p class="section-sub" style="margin-top:18px;">From adoption guides to shelter updates — everything you need to know about rescuing, fostering, and supporting animals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG POSTS -->
+<section class="section" id="blog">
+  <div class="container-custom">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow">Latest Posts</span>
+      <h2 class="section-title">From the EcoPaw network.</h2>
+    </div>
+    <div class="blog-grid">
+      <div class="glass glass-hover blog-card" data-aos="fade-up">
+        <span class="blog-tag">Adoption</span>
+        <h3>How to prepare your home before bringing a rescue dog home</h3>
+        <p>A step-by-step guide covering safe spaces, supplies, and the first 72 hours that make all the difference.</p>
+        <div class="blog-meta">June 10, 2026 · 5 min read</div>
+      </div>
+      <div class="glass glass-hover blog-card" data-aos="fade-up" data-aos-delay="60">
+        <span class="blog-tag">Shelter Update</span>
+        <h3>Our Austin partner shelter just went fully solar — here's what that means</h3>
+        <p>Greenway Shelter completed its solar installation this spring, cutting operating costs by 40% and freeing funds for medical care.</p>
+        <div class="blog-meta">May 28, 2026 · 3 min read</div>
+      </div>
+      <div class="glass glass-hover blog-card" data-aos="fade-up" data-aos-delay="120">
+        <span class="blog-tag">Foster Guide</span>
+        <h3>What no one tells you about fostering a cat for the first time</h3>
+        <p>Real talk from three EcoPaw foster volunteers on what surprised them, what they'd do differently, and why they'll never stop.</p>
+        <div class="blog-meta">May 14, 2026 · 7 min read</div>
+      </div>
+      <div class="glass glass-hover blog-card" data-aos="fade-up">
+        <span class="blog-tag">Community</span>
+        <h3>12,400 rescues and counting — a look back at our first five years</h3>
+        <p>From a single Austin shelter to a 24-state network. The numbers, the stories, and what comes next.</p>
+        <div class="blog-meta">April 30, 2026 · 6 min read</div>
+      </div>
+      <div class="glass glass-hover blog-card" data-aos="fade-up" data-aos-delay="60">
+        <span class="blog-tag">Donation</span>
+        <h3>How our open ledger works — and why it matters</h3>
+        <p>Every dollar tracked to a specific animal or shelter. Here's how we built it and how you can see where your money goes.</p>
+        <div class="blog-meta">April 15, 2026 · 4 min read</div>
+      </div>
+      <div class="glass glass-hover blog-card" data-aos="fade-up" data-aos-delay="120">
+        <span class="blog-tag">Tips</span>
+        <h3>Senior pets: why they're the hidden gems of rescue adoption</h3>
+        <p>Calmer, house-trained, and deeply grateful — the case for adopting an older animal that too many overlook.</p>
+        <div class="blog-meta">March 22, 2026 · 5 min read</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="padding-top:0;">
+  <div class="container-custom">
+    <div class="section-head center" data-aos="fade-up">
+      <span class="eyebrow">FAQs</span>
+      <h2 class="section-title">Questions, answered plainly.</h2>
+    </div>
+    <div class="faq-list" data-aos="fade-up">
+      <div class="glass faq-item open">
+        <div class="faq-q">Is there an adoption fee?<i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a" style="max-height:200px;">
+          <div class="faq-a-inner">Yes — fees range from $75–$250 depending on the animal's age and medical needs, and always cover vaccination and spay/neuter costs already paid on their behalf.</div>
+        </div>
+      </div>
+      <div class="glass faq-item">
+        <div class="faq-q">How long does the process take?<i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Most adoptions complete in 5–10 days: a profile match, a meet-and-greet, a home check, then paperwork. Urgent fosters can move faster.</div>
+        </div>
+      </div>
+      <div class="glass faq-item">
+        <div class="faq-q">What if the adoption doesn't work out?<i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Every adoption includes a 30-day return window with no penalty. We'd rather an animal come back to us than end up somewhere unsafe.</div>
+        </div>
+      </div>
+      <div class="glass faq-item">
+        <div class="faq-q">Where does my donation actually go?<i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Every gift is logged against a specific shelter or medical case in our public ledger, viewable from your donor dashboard within 48 hours.</div>
+        </div>
+      </div>
+      <div class="glass faq-item">
+        <div class="faq-q">Can I foster before I adopt?<i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Yes, foster-to-adopt is encouraged for first-time owners. Supplies and vet visits are covered for the full foster period.</div>
+        </div>
+      </div>
+      <div class="glass faq-item">
+        <div class="faq-q">Do you place animals across state lines?<i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a">
+          <div class="faq-a-inner">We do, through ground transport partners. Flights aren't used; it adds a few extra days but keeps stress on the animal to a minimum.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container-custom">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <img src="logo1.webp" alt="" style="height: 44px; width: auto;">
+        </a>
+        <p>Rescue. Rehome. Regenerate.</p>
+      </div>
+      <div class="footer-col"><h5>Explore</h5><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="pets.html">Featured Pets</a></li></ul></div>
+      <div class="footer-col"><h5>Support</h5><ul><li><a href="donate.html">Donate</a></li><li><a href="contact.html">Contact</a></li><li><a href="blog.html">FAQ</a></li></ul></div>
+      <div class="footer-col">
+        <h5>Stay in the loop</h5>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" placeholder="you@example.com" required aria-label="Email">
+          <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 StacklyPaw. All rights reserved.</span>
+      <div class="legal-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Shelter Network</a></div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
